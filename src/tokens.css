@@ -1,11 +1,12 @@
 @import "@fontsource-variable/atkinson-hyperlegible-next";
 @import "@fontsource-variable/pixelify-sans";
+@import "./palettes.css";
 
 :root {
-  --lamp: #ffc94a;
-  --lamp-shade: #d99a1f;
+  --lamp: #b48cff;
+  --lamp-shade: #7d4ee0;
   /* Text over the lamp color, and over the selected name in the room. */
-  --on-lamp: #1b2136;
+  --on-lamp: #12082e;
   --display: "Pixelify Sans Variable", sans-serif;
   --focus: var(--lamp);
 
@@ -16,42 +17,45 @@
   color: var(--text);
 }
 
-/* Daytime outside the office. */
+/* Paleta padrão: galaxy, dia. As outras ficam em palettes.css. */
 :root[data-theme="light"] {
-  --line: #1b2136;
-  --text: #1b2136;
-  --soft: #455070;
-  --window: #e6ebf2;
-  --bar: #c3cddd;
-  --well: #f9fafc;
+  --line: #1e1540;
+  --text: #1e1540;
+  --soft: #4a3d78;
+  --window: #e6e0f5;
+  --bar: #cbbfea;
+  --well: #f7f4fd;
   --key: #ffffff;
-  --key-shade: #b4bfd0;
-  --sky: #a5c3de;
-  --sky-tile: #97b7d5;
+  --key-shade: #ab9ad8;
+  --sky: #c9b8ef;
+  --sky-tile: #bba7ea;
   --claude: #c75f2e;
   --antigravity: #2f6fd0;
   --danger: #a3202c;
-  --danger-text: #a3202c;
+  --danger-text: #8e1a25;
   --code-key: #8a3ea0;
   --code-name: #1f62b5;
   --code-value: #1a5c2e;
-  /* O amarelo some no fundo claro; o anel de foco usa o azul. */
-  --focus: #2f6fd0;
+  /* O lilás da lâmpada some no fundo claro; o anel de foco usa um roxo mais escuro. */
+  --focus: #5b2fc0;
+  --lamp: #a87bff;
+  --lamp-shade: #6f3fd6;
+  --on-lamp: #12082e;
   color-scheme: light;
 }
 
-/* Night outside the office. */
+/* Paleta padrão: galaxy, noite. */
 :root[data-theme="dark"] {
-  --line: #0c101e;
-  --text: #e8ecf5;
-  --soft: #c8d1e6;
-  --window: #27314d;
-  --bar: #344061;
-  --well: #1a2138;
-  --key: #43517a;
-  --key-shade: #2b3657;
-  --sky: #1f2947;
-  --sky-tile: #19223d;
+  --line: #05030f;
+  --text: #ece8ff;
+  --soft: #c9c0f0;
+  --window: #221a45;
+  --bar: #2f2560;
+  --well: #140f2e;
+  --key: #41357a;
+  --key-shade: #2a2156;
+  --sky: #110b2a;
+  --sky-tile: #0d0822;
   --claude: #ec8a58;
   --antigravity: #6ea3f2;
   --danger: #c63b45;
@@ -59,13 +63,18 @@
   --code-key: #d6a3ea;
   --code-name: #8fbfff;
   --code-value: #8fe0a8;
+  --lamp: #b48cff;
+  --lamp-shade: #7d4ee0;
+  --on-lamp: #12082e;
+  --focus: #6ee7ff;
   color-scheme: dark;
 }
 
 /* Preferências de acessibilidade. Cada uma segue o sistema e também pode ser ligada
    pelo app com um atributo no <html>: data-contrast="more", data-font="readable",
    data-links="underline", data-motion="reduce" e --font-scale (ex.: 1.15). */
-:root[data-contrast="more"] {
+/* [data-theme] mantém estas regras acima das paletas (mesma especificidade, vêm depois). */
+:root[data-theme][data-contrast="more"] {
   --soft: var(--text);
   --key-shade: var(--line);
 }
@@ -85,7 +94,7 @@
 }
 
 @media (prefers-contrast: more) {
-  :root:not([data-contrast="normal"]) {
+  :root[data-theme]:not([data-contrast="normal"]) {
     --soft: var(--text);
     --key-shade: var(--line);
   }
