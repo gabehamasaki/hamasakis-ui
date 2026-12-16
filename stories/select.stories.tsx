@@ -10,7 +10,7 @@ const options = [
 const meta = {
   title: "Componentes/Select",
   component: Select,
-  args: { options },
+  args: { options, "aria-label": "Provedor" },
   decorators: [(Story) => <div className="h-52 max-w-sm"><Story /></div>],
 } satisfies Meta<typeof Select>;
 

@@ -13,6 +13,8 @@ export type ComboboxProps = {
   searchPlaceholder?: string;
   emptyText?: string;
   className?: string;
+  /** Nome acessível quando não há <label> em volta. */
+  "aria-label"?: string;
 };
 
 /** Select com busca: Popover + Command. */
@@ -24,6 +26,7 @@ export function Combobox({
   searchPlaceholder = "Buscar...",
   emptyText = "Nada encontrado.",
   className,
+  "aria-label": ariaLabel,
 }: ComboboxProps) {
   const [open, setOpen] = useState(false);
   const selected = options.find((option) => option.value === value);
@@ -31,6 +34,7 @@ export function Combobox({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         role="combobox"
+        aria-label={ariaLabel}
         aria-expanded={open}
         className={cn(
           "pixel-well flex w-full cursor-pointer items-center justify-between gap-2 bg-well px-2 py-[7px] text-left",

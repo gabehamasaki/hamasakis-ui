@@ -8,6 +8,7 @@ export function InputOTP({ length = 6, className, ...props }: InputOTPProps) {
   return (
     <OTPInput
       maxLength={length}
+      aria-label="Código de verificação"
       containerClassName="flex items-center gap-1.5 has-disabled:opacity-60"
       className={cn("disabled:cursor-default", className)}
       {...props}

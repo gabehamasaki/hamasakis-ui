@@ -33,7 +33,7 @@ export function WebPreview({ url, onUrlChange, title = "Pré-visualização", cl
           onChange={(event) => setDraft(event.target.value)}
           readOnly={!onUrlChange}
           aria-label="Endereço"
-          className="pixel-well m-[3px] min-w-0 flex-1 bg-well px-2 py-0.5 font-mono text-sm outline-none"
+          className="pixel-well m-[3px] min-w-0 flex-1 bg-well px-2 py-0.5 font-mono text-sm"
         />
         <Button icon variant="ghost" asChild aria-label="Abrir em nova aba" title="Abrir em nova aba">
           <a href={url} target="_blank" rel="noopener noreferrer">

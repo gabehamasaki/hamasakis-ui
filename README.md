@@ -170,6 +170,22 @@ import { PixelIcon } from "hamasakis-ui/pixel-icon";
 
 Nomes: `speaker`, `fullscreen`, `windowed`, `attach`, `stop`, `microphone`, `send`, `retry`, `expand`, `collapse`, `pencil`, `book`, `magnifier`, `terminal`, `flask`, `globe`, `box`, `note`, `clock`, `eye`, `trash`, `gear`, `copy`, `check`, `thumb-up`, `thumb-down`, `arrow-down`, `plus`, `play`, `pause`, `download`, `close`, `folder`, `file`, `external-link`, `chevron-left`, `chevron-right`, `chevron-down`, `quote`, `bookmark`, `message`, `robot`, `sparkles`, `bug`, `undo`. O `base.css` já fixa 18px (`.pixel-icon`); sobrescreva a classe para outro tamanho.
 
+### Acessibilidade
+
+Os componentes têm nome acessível, foco visível (`--focus`: azul no tema claro, amarelo no escuro) e contraste AA nos dois temas; o Storybook passa no axe em 375px e 1280px. Áreas roláveis (código, diff, lista de mensagens) recebem foco pelo teclado.
+
+O kit segue as preferências do sistema (`prefers-reduced-motion`, `prefers-contrast`) e o app pode forçá-las com atributos no `<html>`:
+
+| Atributo | Efeito |
+| --- | --- |
+| `data-motion="reduce"` / `"full"` | Desliga animações e o autoplay do `Carousel` / ignora o sistema |
+| `data-contrast="more"` / `"normal"` | Texto secundário com a cor do texto, fundos mais puros / ignora o sistema |
+| `data-font="readable"` | Troca a fonte pixel dos títulos pela Atkinson Hyperlegible |
+| `data-links="underline"` | Sublinha links de texto |
+| `style="--font-scale: 1.15"` | Multiplica a escala fluida de fonte (tudo em `rem` acompanha) |
+
+`Select` e `Combobox` aceitam `aria-label` quando não estão dentro de um `<label>`.
+
 ### Tema
 
 ```tsx

@@ -36,7 +36,7 @@ export function DiffView({ file, diff, className }: DiffViewProps) {
         <span className="font-semibold text-(--code-value)">+{added}</span>
         <span className="font-semibold text-danger-text">-{removed}</span>
       </figcaption>
-      <pre className="overflow-x-auto py-1 font-mono text-sm/relaxed">
+      <pre tabIndex={0} aria-label={`Diff de ${file}`} className="overflow-x-auto py-1 font-mono text-sm/relaxed">
         {lines.map((line, index) => (
           <div key={index} className={cn("px-3", lineStyle[kindOf(line)])}>
             {line || " "}

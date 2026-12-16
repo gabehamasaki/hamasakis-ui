@@ -29,7 +29,7 @@ export function MessageList({ children, className }: MessageListProps) {
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col">
-      <div ref={ref} onScroll={onScroll} role="log" aria-live="polite" className={cn("flex flex-1 flex-col gap-4 overflow-y-auto p-3.5", className)}>
+      <div ref={ref} onScroll={onScroll} role="log" aria-live="polite" aria-label="Mensagens" tabIndex={0} className={cn("flex flex-1 flex-col gap-4 overflow-y-auto p-3.5", className)}>
         {children}
       </div>
       {!atBottom && (

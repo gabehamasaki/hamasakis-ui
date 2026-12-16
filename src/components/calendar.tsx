@@ -1,4 +1,5 @@
 import { DayPicker, type DayPickerProps } from "react-day-picker";
+import { ptBR } from "react-day-picker/locale";
 import { cn } from "./cn";
 
 export type CalendarProps = DayPickerProps;
@@ -6,6 +7,7 @@ export type CalendarProps = DayPickerProps;
 export function Calendar({ className, classNames, showOutsideDays = true, ...props }: CalendarProps) {
   return (
     <DayPicker
+      locale={ptBR}
       showOutsideDays={showOutsideDays}
       className={cn("p-3", className)}
       classNames={{
@@ -20,7 +22,7 @@ export function Calendar({ className, classNames, showOutsideDays = true, ...pro
         day_button: "size-9 cursor-pointer hover:bg-bar",
         selected: "[&>button]:pixel-box [&>button]:bg-lamp [&>button]:font-bold [&>button]:text-on-lamp",
         today: "font-bold underline",
-        outside: "text-soft opacity-60",
+        outside: "text-soft",
         disabled: "opacity-40",
         ...classNames,
       }}

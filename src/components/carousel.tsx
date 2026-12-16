@@ -92,14 +92,24 @@ export function Carousel({
   );
 }
 
+/** Sistema pedindo menos movimento, ou o app com data-motion="reduce" (ou "full", para ignorar o sistema) no <html>. */
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
     const media = matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReduced(media.matches);
+    const root = document.documentElement;
+    const update = () => {
+      const choice = root.dataset.motion;
+      setReduced(choice === "reduce" || (choice !== "full" && media.matches));
+    };
     update();
     media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    const observer = new MutationObserver(update);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-motion"] });
+    return () => {
+      media.removeEventListener("change", update);
+      observer.disconnect();
+    };
   }, []);
   return reduced;
 }

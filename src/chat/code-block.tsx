@@ -26,7 +26,7 @@ export function CodeBlock({ code, language, className }: CodeBlockProps) {
           {copied ? "Copiado" : "Copiar"}
         </Button>
       </figcaption>
-      <pre className="overflow-x-auto p-3 font-mono text-sm/relaxed">
+      <pre tabIndex={0} className="overflow-x-auto p-3 font-mono text-sm/relaxed">
         <code>{code}</code>
       </pre>
     </figure>

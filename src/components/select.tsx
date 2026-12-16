@@ -13,12 +13,15 @@ export type SelectProps = {
   placeholder?: string;
   disabled?: boolean;
   className?: string;
+  /** Nome acessível quando não há <label> em volta. */
+  "aria-label"?: string;
 };
 
-export function Select({ options, placeholder = "Selecione", className, defaultValue, ...props }: SelectProps) {
+export function Select({ options, placeholder = "Selecione", className, defaultValue, "aria-label": ariaLabel, ...props }: SelectProps) {
   return (
     <Radix.Root defaultValue={defaultValue || undefined} {...props}>
       <Radix.Trigger
+        aria-label={ariaLabel}
         className={cn(
           "flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 pixel-well rounded-none bg-well px-2 py-[7px] text-left font-normal text-text data-[disabled]:cursor-default data-[disabled]:opacity-60 data-[placeholder]:text-soft",
           className,
