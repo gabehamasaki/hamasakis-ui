@@ -96,7 +96,9 @@ Demais componentes (veja as variantes no Storybook):
 
 Visuais, sem Radix: `Card`, `Alert`, `Skeleton`, `Table`, `Breadcrumb`, `Pagination`, `Kbd`, `Notice`, `Bubble`, `Badge`, `ScrollArea` (rolagem nativa; a barra pixel-art vem do `theme.css`, igual ao AgentHub).
 
-Sobre Radix: `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`ToggleGroup`, `Tabs`, `Accordion`/`Collapsible`, `Dialog`, `Avatar`, `Progress`, `Separator`, `Label`, `AspectRatio`. Cada um em `hamasakis-ui/<nome-em-kebab>`.
+Sobre Radix: `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`ToggleGroup`, `Tabs`, `Accordion`/`Collapsible`, `Dialog`, `Avatar`, `Progress`, `Separator`, `Label`, `AspectRatio`.
+
+`Avatar` aceita `status` (`online`, `away`, `busy`, `offline`) e tamanhos `sm` a `xl`; `AvatarGroup` empilha e mostra "+N" depois de `max`. Cada um em `hamasakis-ui/<nome-em-kebab>`.
 
 Overlays sobre [Radix UI](https://www.radix-ui.com) (foco, teclado e posicionamento prontos): `Tooltip` (envolva o app em `TooltipProvider`), `Popover`, `HoverCard`, `DropdownMenu`, `ContextMenu`, `Sheet`, `AlertDialog` e `Toast` (monte `<Toaster />` uma vez e chame `toast("Salvo")` de qualquer lugar).
 
@@ -155,7 +157,7 @@ Reset mínimo, foco visível (`:focus-visible` em `--lamp`) e os primitivos:
 
 ### `PixelIcon`
 
-Ícones 12x12 desenhados em pixels, na cor do texto (`currentColor`).
+Atalhos para os ícones do [pixelarticons](https://github.com/halfmage/pixelarticons) (24×24, MIT) que o kit usa, na cor do texto (`currentColor`). Para qualquer outro dos 1000+ ícones, importe direto: `import { Heart } from "pixelarticons/react"` e passe `className="pixel-icon"`.
 
 ```tsx
 import { PixelIcon } from "hamasakis-ui/pixel-icon";
