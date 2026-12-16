@@ -108,3 +108,16 @@
 @utility animate-pixel-blink {
   animation: pixel-blink 1s steps(1) infinite;
 }
+
+/* Brilho que atravessa o texto em degraus: "pensando", títulos em streaming. */
+@keyframes pixel-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@utility animate-pixel-shimmer {
+  color: transparent;
+  background: linear-gradient(90deg, var(--soft) 0 40%, var(--text) 40% 48%, var(--lamp) 48% 52%, var(--text) 52% 60%, var(--soft) 60% 100%) 0 0 / 300% 100%;
+  background-clip: text;
+  animation: pixel-shimmer 1.6s steps(16) infinite;
+}

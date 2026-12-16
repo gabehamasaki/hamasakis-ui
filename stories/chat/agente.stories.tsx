@@ -1,9 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 import { CodeBlock } from "../../src/chat/code-block";
 import { Reasoning } from "../../src/chat/reasoning";
 import { TaskList } from "../../src/chat/task-list";
 import { ToolApproval } from "../../src/chat/tool-approval";
 import { ToolCall } from "../../src/chat/tool-call";
+import { ChainOfThought } from "../../src/chat/chain-of-thought";
+import { ClarifyingQuestion } from "../../src/chat/clarifying-question";
+import { Plan as PlanCard } from "../../src/chat/plan";
+import { Shimmer } from "../../src/chat/shimmer";
+import { Button } from "../../src/components/button";
 
 const meta = { title: "Chat/Agente", decorators: [(Story) => <div className="flex max-w-xl flex-col gap-4"><Story /></div>] } satisfies Meta;
 
@@ -55,3 +61,59 @@ export const Plano: Story = {
     />
   ),
 };
+
+export const ShimmerStory: Story = {
+  name: "Shimmer",
+  render: () => <Shimmer className="font-semibold">Pensando na melhor resposta…</Shimmer>,
+};
+
+export const CadeiaDePensamento: Story = {
+  name: "Cadeia de pensamento",
+  render: () => (
+    <ChainOfThought
+      defaultOpen
+      steps={[
+        { label: "Buscando como o React 19 trata refs", status: "done", icon: "magnifier", results: [{ title: "react.dev/blog", href: "https://react.dev/blog" }, { title: "Referência do ref", href: "https://react.dev/reference/react/useRef" }] },
+        { label: "Lendo o componente Carousel", status: "done", icon: "book" },
+        { label: "Comparando com a API do embla", status: "active", icon: "flask" },
+        { label: "Escrever a resposta", status: "pending" },
+      ]}
+    />
+  ),
+};
+
+export const PlanoCard: Story = {
+  name: "Plano (card)",
+  render: () => (
+    <PlanCard
+      title="Migrar o portfolio para o kit"
+      description="4 passos, sem mudar o visual das seções."
+      steps={[
+        { label: "Instalar hamasakis-ui", status: "done" },
+        { label: "Trocar o tema", status: "done" },
+        { label: "Envolver as seções em Window", status: "running" },
+        { label: "Remover componentes antigos", status: "pending" },
+      ]}
+      actions={<Button size="sm" variant="primary">Executar</Button>}
+    />
+  ),
+};
+
+export const PlanoGerando: Story = {
+  name: "Plano (gerando)",
+  render: () => <PlanCard streaming title="Montando o plano…" description="Lendo os arquivos do projeto" steps={[]} />,
+};
+
+function QuestionDemo() {
+  const [answer, setAnswer] = useState<string>();
+  return (
+    <ClarifyingQuestion
+      question="Qual banco de dados o projeto usa?"
+      options={["PostgreSQL", "MySQL", "SQLite"]}
+      answer={answer}
+      onAnswer={setAnswer}
+    />
+  );
+}
+
+export const Pergunta: Story = { name: "Pergunta de esclarecimento", render: () => <QuestionDemo /> };

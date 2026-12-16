@@ -5,7 +5,7 @@ import { cn } from "./cn";
 const sizes = { sm: "size-6 text-xs", md: "size-9 text-sm", lg: "size-14 text-lg", xl: "size-20 text-2xl" };
 
 const statuses = {
-  online: { label: "Online", color: "bg-[#3fbf5f]" },
+  online: { label: "Online", color: "bg-(--code-value)" },
   away: { label: "Ausente", color: "bg-lamp" },
   busy: { label: "Ocupado", color: "bg-danger" },
   offline: { label: "Offline", color: "bg-soft" },
