@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
-export type WindowProps = ComponentProps<"section"> & {
+export type WindowProps = Omit<ComponentProps<"section">, "title"> & {
   title?: ReactNode;
 };
 
