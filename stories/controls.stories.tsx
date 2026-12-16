@@ -7,7 +7,7 @@ import { Slider } from "../src/components/slider";
 import { Switch } from "../src/components/switch";
 import { Toggle, ToggleGroup } from "../src/components/toggle";
 
-const meta = { title: "Controls", decorators: [(Story) => <div className="max-w-md"><Story /></div>] } satisfies Meta;
+const meta = { title: "Componentes/Controls", decorators: [(Story) => <div className="max-w-md"><Story /></div>] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj;

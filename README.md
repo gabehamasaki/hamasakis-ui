@@ -102,6 +102,30 @@ Overlays sobre [Radix UI](https://www.radix-ui.com) (foco, teclado e posicioname
 
 Avançados (com as mesmas bibliotecas do shadcn): `Menubar`, `NavigationMenu` (Radix); `Command` e `Combobox` (cmdk); `Calendar` e `DatePicker` (react-day-picker); `Carousel` (embla; `slidesPerView` 1–3, `autoplay` em ms, `dots`, `framed`); `Chart` (recharts, com as cores do tema); `DataTable` (TanStack Table v8, ordenação no cabeçalho); `Resizable` (react-resizable-panels; o grupo precisa de um pai com altura); `InputOTP`; `Drawer` (vaul); `Sidebar` (próprio); `Timeline` + `TimelineItem` (`title`, `subtitle`, `period`).
 
+### Chat de IA (`hamasakis-ui/chat/*`)
+
+Peças para montar um chat de IA, no mesmo estilo. No Storybook ficam em "Chat/", e "Chat/Exemplo completo" mostra tudo junto. O kit não renderiza Markdown: passe o conteúdo já renderizado (ex.: com react-markdown) como filho do `Message`.
+
+| Categoria | Import | Peças |
+| --- | --- | --- |
+| Estrutura | `chat/chat-layout`, `chat/message-list`, `chat/chat-welcome`, `chat/conversation-list` | `ChatLayout` (cabeçalho, conversa, compositor), `MessageList` (segue o fim, atalho "Ir para o fim"), `ChatWelcome` (estado vazio), `ConversationList` (lateral + "Novo chat") |
+| Mensagens | `chat/message`, `chat/message-actions`, `chat/branch-picker`, `chat/code-block`, `chat/typing-indicator`, `chat/sources` | `Message` (`role`: user, assistant, system, error), `MessageActions` (copiar, gerar de novo, editar, 👍/👎), `BranchPicker`, `CodeBlock`, `TypingIndicator`, `StreamingCursor`, `Sources`, `Citation` |
+| Agente | `chat/reasoning`, `chat/tool-call`, `chat/tool-approval`, `chat/task-list` | `Reasoning` ("Pensou por 12s"), `ToolCall` (status, entrada e saída), `ToolApproval` (Aprovar/Negar), `TaskList` (plano do agente) |
+| Entrada | `chat/composer`, `chat/attachment`, `chat/suggestions`, `chat/context-meter` | `Composer` (cresce com o texto, Enter envia, vira "Parar" com `busy`), `Attachment`, `Suggestions`, `ContextMeter` (uso de tokens) |
+
+```tsx
+import { ChatLayout } from "hamasakis-ui/chat/chat-layout";
+import { MessageList } from "hamasakis-ui/chat/message-list";
+import { Message } from "hamasakis-ui/chat/message";
+import { Composer } from "hamasakis-ui/chat/composer";
+
+<ChatLayout composer={<Composer value={text} onValueChange={setText} onSubmit={send} busy={streaming} onStop={stop} />}>
+  <MessageList>
+    {messages.map((m) => <Message key={m.id} role={m.role}>{m.content}</Message>)}
+  </MessageList>
+</ChatLayout>
+```
+
 `Select` usa o do Radix (lista no estilo pixel, não a do sistema); com `name` entra no `FormData`.
 
 `ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.
@@ -139,7 +163,7 @@ import { PixelIcon } from "hamasakis-ui/pixel-icon";
 <button className="button"><PixelIcon name="send" /> Enviar</button>
 ```
 
-Nomes: `speaker`, `fullscreen`, `windowed`, `attach`, `stop`, `microphone`, `send`, `retry`, `expand`, `collapse`, `pencil`, `book`, `magnifier`, `terminal`, `flask`, `globe`, `box`, `note`, `clock`, `eye`, `trash`, `gear`. O `base.css` já fixa 18px (`.pixel-icon`); sobrescreva a classe para outro tamanho.
+Nomes: `speaker`, `fullscreen`, `windowed`, `attach`, `stop`, `microphone`, `send`, `retry`, `expand`, `collapse`, `pencil`, `book`, `magnifier`, `terminal`, `flask`, `globe`, `box`, `note`, `clock`, `eye`, `trash`, `gear`, `copy`, `check`, `thumb-up`, `thumb-down`, `arrow-down`, `plus`. O `base.css` já fixa 18px (`.pixel-icon`); sobrescreva a classe para outro tamanho.
 
 ### Tema
 

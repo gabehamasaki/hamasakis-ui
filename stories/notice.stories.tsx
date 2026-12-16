@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Notice } from "../src/components/notice";
 
-const meta = { title: "Notice", component: Notice, args: { children: "A sessão foi retomada." } } satisfies Meta<typeof Notice>;
+const meta = { title: "Componentes/Notice", component: Notice, args: { children: "A sessão foi retomada." } } satisfies Meta<typeof Notice>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

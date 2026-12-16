@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Timeline, TimelineItem } from "../src/components/timeline";
 
 const meta = {
-  title: "Timeline",
+  title: "Componentes/Timeline",
   component: Timeline,
   decorators: [(Story) => <div className="max-w-xl bg-window p-4"><Story /></div>],
 } satisfies Meta<typeof Timeline>;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Window } from "../src/components/window";
 
 const meta = {
-  title: "Window",
+  title: "Componentes/Window",
   component: Window,
   decorators: [(Story) => <div className="max-w-md"><Story /></div>],
 } satisfies Meta<typeof Window>;

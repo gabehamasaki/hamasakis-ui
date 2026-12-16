@@ -61,7 +61,25 @@
     "./navigation-menu": "./src/components/navigation-menu.tsx",
     "./resizable": "./src/components/resizable.tsx",
     "./sidebar": "./src/components/sidebar.tsx",
-    "./timeline": "./src/components/timeline.tsx"
+    "./timeline": "./src/components/timeline.tsx",
+    "./chat/chat-layout": "./src/chat/chat-layout.tsx",
+    "./chat/message-list": "./src/chat/message-list.tsx",
+    "./chat/chat-welcome": "./src/chat/chat-welcome.tsx",
+    "./chat/conversation-list": "./src/chat/conversation-list.tsx",
+    "./chat/message": "./src/chat/message.tsx",
+    "./chat/message-actions": "./src/chat/message-actions.tsx",
+    "./chat/branch-picker": "./src/chat/branch-picker.tsx",
+    "./chat/code-block": "./src/chat/code-block.tsx",
+    "./chat/typing-indicator": "./src/chat/typing-indicator.tsx",
+    "./chat/sources": "./src/chat/sources.tsx",
+    "./chat/reasoning": "./src/chat/reasoning.tsx",
+    "./chat/tool-call": "./src/chat/tool-call.tsx",
+    "./chat/tool-approval": "./src/chat/tool-approval.tsx",
+    "./chat/task-list": "./src/chat/task-list.tsx",
+    "./chat/composer": "./src/chat/composer.tsx",
+    "./chat/attachment": "./src/chat/attachment.tsx",
+    "./chat/suggestions": "./src/chat/suggestions.tsx",
+    "./chat/context-meter": "./src/chat/context-meter.tsx"
   },
   "files": [
     "src"

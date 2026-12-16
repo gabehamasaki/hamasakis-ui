@@ -16,7 +16,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from "../src/components/resizable";
 import { Sidebar, SidebarGroup, SidebarHeader, SidebarItem } from "../src/components/sidebar";
 
-const meta = { title: "Advanced", decorators: [(Story) => <div className="min-h-80 max-w-xl"><Story /></div>] } satisfies Meta;
+const meta = { title: "Componentes/Advanced", decorators: [(Story) => <div className="min-h-80 max-w-xl"><Story /></div>] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Bubble } from "../src/components/bubble";
 
 const meta = {
-  title: "Bubble",
+  title: "Componentes/Bubble",
   component: Bubble,
   decorators: [(Story) => <div className="flex max-w-md flex-col"><Story /></div>],
 } satisfies Meta<typeof Bubble>;

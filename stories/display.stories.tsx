@@ -13,7 +13,7 @@ import { Separator } from "../src/components/separator";
 import { Skeleton } from "../src/components/skeleton";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../src/components/table";
 
-const meta = { title: "Display", decorators: [(Story) => <div className="max-w-md"><Story /></div>] } satisfies Meta;
+const meta = { title: "Componentes/Display", decorators: [(Story) => <div className="max-w-md"><Story /></div>] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj;

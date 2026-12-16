@@ -3,7 +3,7 @@ import { Button } from "../src/components/button";
 import { PixelIcon } from "../src/pixel-icon";
 
 const meta = {
-  title: "Button",
+  title: "Componentes/Button",
   component: Button,
   args: { children: "Salvar" },
   argTypes: {

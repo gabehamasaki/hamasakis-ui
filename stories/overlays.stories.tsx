@@ -13,7 +13,7 @@ import { Sheet, SheetClose, SheetContent, SheetTrigger } from "../src/components
 import { Toaster, toast } from "../src/components/toast";
 import { Tooltip, TooltipProvider } from "../src/components/tooltip";
 
-const meta = { title: "Overlays", decorators: [(Story) => <div className="h-72"><Story /></div>] } satisfies Meta;
+const meta = { title: "Componentes/Overlays", decorators: [(Story) => <div className="h-72"><Story /></div>] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj;
