@@ -4,9 +4,10 @@ import { PixelIcon, type PixelIconName } from "../src/pixel-icon";
 const names: PixelIconName[] = [
   "speaker", "fullscreen", "windowed", "attach", "stop", "microphone", "send", "retry", "expand", "collapse",
   "pencil", "book", "magnifier", "terminal", "flask", "globe", "box", "note", "clock", "eye", "trash", "gear",
+  "copy", "check", "thumb-up", "thumb-down", "arrow-down", "plus",
 ];
 
-const meta = { title: "PixelIcon", component: PixelIcon } satisfies Meta<typeof PixelIcon>;
+const meta = { title: "Base/PixelIcon", component: PixelIcon } satisfies Meta<typeof PixelIcon>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

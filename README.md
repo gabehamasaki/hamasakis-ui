@@ -96,11 +96,40 @@ Demais componentes (veja as variantes no Storybook):
 
 Visuais, sem Radix: `Card`, `Alert`, `Skeleton`, `Table`, `Breadcrumb`, `Pagination`, `Kbd`, `Notice`, `Bubble`, `Badge`, `ScrollArea` (rolagem nativa; a barra pixel-art vem do `theme.css`, igual ao AgentHub).
 
-Sobre Radix: `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`ToggleGroup`, `Tabs`, `Accordion`/`Collapsible`, `Dialog`, `Avatar`, `Progress`, `Separator`, `Label`, `AspectRatio`. Cada um em `hamasakis-ui/<nome-em-kebab>`.
+Sobre Radix: `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`ToggleGroup`, `Tabs`, `Accordion`/`Collapsible`, `Dialog`, `Avatar`, `Progress`, `Separator`, `Label`, `AspectRatio`.
+
+`Avatar` aceita `status` (`online`, `away`, `busy`, `offline`) e tamanhos `sm` a `xl`; `AvatarGroup` empilha e mostra "+N" depois de `max`. Cada um em `hamasakis-ui/<nome-em-kebab>`.
 
 Overlays sobre [Radix UI](https://www.radix-ui.com) (foco, teclado e posicionamento prontos): `Tooltip` (envolva o app em `TooltipProvider`), `Popover`, `HoverCard`, `DropdownMenu`, `ContextMenu`, `Sheet`, `AlertDialog` e `Toast` (monte `<Toaster />` uma vez e chame `toast("Salvo")` de qualquer lugar).
 
 Avançados (com as mesmas bibliotecas do shadcn): `Menubar`, `NavigationMenu` (Radix); `Command` e `Combobox` (cmdk); `Calendar` e `DatePicker` (react-day-picker); `Carousel` (embla; `slidesPerView` 1–3, `autoplay` em ms, `dots`, `framed`); `Chart` (recharts, com as cores do tema); `DataTable` (TanStack Table v8, ordenação no cabeçalho); `Resizable` (react-resizable-panels; o grupo precisa de um pai com altura); `InputOTP`; `Drawer` (vaul); `Sidebar` (próprio); `Timeline` + `TimelineItem` (`title`, `subtitle`, `period`).
+
+### Chat de IA (`hamasakis-ui/chat/*`)
+
+Peças para montar um chat de IA, no mesmo estilo. No Storybook ficam em "Chat/", e "Chat/Exemplo completo" mostra tudo junto. O kit não renderiza Markdown: passe o conteúdo já renderizado (ex.: com react-markdown) como filho do `Message`.
+
+| Categoria | Import | Peças |
+| --- | --- | --- |
+| Estrutura | `chat/chat-layout`, `chat/message-list`, `chat/chat-welcome`, `chat/conversation-list` | `ChatLayout` (cabeçalho, conversa, compositor), `MessageList` (segue o fim, atalho "Ir para o fim"), `ChatWelcome` (estado vazio), `ConversationList` (lateral + "Novo chat") |
+| Mensagens | `chat/message`, `chat/message-actions`, `chat/branch-picker`, `chat/code-block`, `chat/typing-indicator`, `chat/sources`, `chat/inline-citation`, `chat/checkpoint`, `chat/export-conversation`, `chat/selection-toolbar` | `Message` (`role`: user, assistant, system, error), `MessageActions` (copiar, gerar de novo, editar, 👍/👎), `BranchPicker`, `CodeBlock`, `TypingIndicator`, `StreamingCursor`, `Sources`, `Citation`, `InlineCitation` (cartão com as fontes ao passar o mouse), `Checkpoint` ("Restaurar" até aqui), `ExportConversation` (baixa em Markdown), `SelectionToolbar` ("Citar" o texto selecionado) |
+| Agente | `chat/reasoning`, `chat/tool-call`, `chat/tool-approval`, `chat/task-list`, `chat/chain-of-thought`, `chat/plan`, `chat/shimmer`, `chat/clarifying-question` | `Reasoning` ("Pensou por 12s"), `ToolCall` (status, entrada e saída), `ToolApproval` (Aprovar/Negar), `TaskList`, `ChainOfThought` (passos com status e resultados de busca), `Plan` (plano recolhível com progresso), `Shimmer` (texto "pensando" com brilho), `ClarifyingQuestion` (opções ou resposta livre) |
+| Entrada | `chat/composer`, `chat/attachment`, `chat/suggestions`, `chat/context-meter`, `chat/context-details`, `chat/model-selector`, `chat/queue` | `Composer` (cresce com o texto, Enter envia, vira "Parar" com `busy`), `Attachment`, `Suggestions`, `ContextMeter` (uso de tokens), `ContextDetails` (% com detalhe de tokens e custo), `ModelSelector` (busca e grupos por provedor), `Queue` (mensagens na fila) |
+| Painéis | `chat/artifact-panel`, `chat/web-preview`, `chat/chat-launcher` | `ArtifactPanel` (resultado ao lado da conversa), `WebPreview` (iframe com barra de endereço), `ChatLauncher` (botão flutuante que abre o chat) |
+| Voz | `chat/voice-input`, `chat/audio-player`, `chat/transcript` | `VoiceInput` (ditado pela Web Speech API; some sem suporte), `AudioPlayer`, `Transcript` (trechos com tempo, destaca o que toca) |
+| Código | `chat/terminal-output`, `chat/file-tree`, `chat/diff-view`, `chat/test-results`, `chat/stack-trace` | `TerminalOutput`, `FileTree` (A/M/D), `DiffView` (diff unificado), `TestResults`, `StackTrace` (lê o formato do V8) |
+
+```tsx
+import { ChatLayout } from "hamasakis-ui/chat/chat-layout";
+import { MessageList } from "hamasakis-ui/chat/message-list";
+import { Message } from "hamasakis-ui/chat/message";
+import { Composer } from "hamasakis-ui/chat/composer";
+
+<ChatLayout composer={<Composer value={text} onValueChange={setText} onSubmit={send} busy={streaming} onStop={stop} />}>
+  <MessageList>
+    {messages.map((m) => <Message key={m.id} role={m.role}>{m.content}</Message>)}
+  </MessageList>
+</ChatLayout>
+```
 
 `Select` usa o do Radix (lista no estilo pixel, não a do sistema); com `name` entra no `FormData`.
 
@@ -131,7 +160,7 @@ Reset mínimo, foco visível (`:focus-visible` em `--lamp`) e os primitivos:
 
 ### `PixelIcon`
 
-Ícones 12x12 desenhados em pixels, na cor do texto (`currentColor`).
+Atalhos para os ícones do [pixelarticons](https://github.com/halfmage/pixelarticons) (24×24, MIT) que o kit usa, na cor do texto (`currentColor`). Para qualquer outro dos 1000+ ícones, importe direto: `import { Heart } from "pixelarticons/react"` e passe `className="pixel-icon"`.
 
 ```tsx
 import { PixelIcon } from "hamasakis-ui/pixel-icon";
@@ -139,7 +168,7 @@ import { PixelIcon } from "hamasakis-ui/pixel-icon";
 <button className="button"><PixelIcon name="send" /> Enviar</button>
 ```
 
-Nomes: `speaker`, `fullscreen`, `windowed`, `attach`, `stop`, `microphone`, `send`, `retry`, `expand`, `collapse`, `pencil`, `book`, `magnifier`, `terminal`, `flask`, `globe`, `box`, `note`, `clock`, `eye`, `trash`, `gear`. O `base.css` já fixa 18px (`.pixel-icon`); sobrescreva a classe para outro tamanho.
+Nomes: `speaker`, `fullscreen`, `windowed`, `attach`, `stop`, `microphone`, `send`, `retry`, `expand`, `collapse`, `pencil`, `book`, `magnifier`, `terminal`, `flask`, `globe`, `box`, `note`, `clock`, `eye`, `trash`, `gear`, `copy`, `check`, `thumb-up`, `thumb-down`, `arrow-down`, `plus`, `play`, `pause`, `download`, `close`, `folder`, `file`, `external-link`, `chevron-left`, `chevron-right`, `chevron-down`, `quote`, `bookmark`, `message`, `robot`, `sparkles`, `bug`, `undo`. O `base.css` já fixa 18px (`.pixel-icon`); sobrescreva a classe para outro tamanho.
 
 ### Tema
 

@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../src/components/button";
 import { Dialog } from "../src/components/dialog";
 
-const meta = { title: "Dialog", component: Dialog } satisfies Meta<typeof Dialog>;
+const meta = { title: "Componentes/Dialog", component: Dialog } satisfies Meta<typeof Dialog>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

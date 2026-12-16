@@ -1,35 +1,112 @@
-/** 12×12 pixel drawings, on the same grid as the theme toggle's sun and moon. */
-const PATHS = {
-  speaker: "M5 1h1v1H5zM4 2h2v1H4zM9 2h1v1H9zM3 3h3v1H3zM7 3h1v1H7zM10 3h1v1H10zM0 4h4v1H0zM5 4h1v1H5zM8 4h1v1H8zM10 4h1v1H10zM0 5h4v1H0zM5 5h1v1H5zM8 5h1v1H8zM11 5h1v1H11zM0 6h4v1H0zM5 6h1v1H5zM8 6h1v1H8zM11 6h1v1H11zM0 7h4v1H0zM5 7h1v1H5zM8 7h1v1H8zM10 7h1v1H10zM3 8h3v1H3zM7 8h1v1H7zM10 8h1v1H10zM4 9h2v1H4zM9 9h1v1H9zM5 10h1v1H5z",
-  fullscreen: "M0 0h4v1H0zM8 0h4v1H8zM0 1h1v1H0zM11 1h1v1H11zM0 2h1v1H0zM11 2h1v1H11zM0 3h1v1H0zM11 3h1v1H11zM0 8h1v1H0zM11 8h1v1H11zM0 9h1v1H0zM11 9h1v1H11zM0 10h1v1H0zM11 10h1v1H11zM0 11h4v1H0zM8 11h4v1H8z",
-  windowed: "M2 2h3v1H2zM7 2h3v1H7zM2 3h1v1H2zM9 3h1v1H9zM2 4h1v1H2zM9 4h1v1H9zM2 7h1v1H2zM9 7h1v1H9zM2 8h1v1H2zM9 8h1v1H9zM2 9h3v1H2zM7 9h3v1H7z",
-  attach: "M4 0h4v1H4zM3 1h1v1H3zM8 1h1v1H8zM3 2h1v1H3zM5 2h2v1H5zM8 2h1v1H8zM3 3h1v1H3zM5 3h1v1H5zM8 3h1v1H8zM3 4h1v1H3zM5 4h1v1H5zM8 4h1v1H8zM3 5h1v1H3zM5 5h1v1H5zM8 5h1v1H8zM3 6h1v1H3zM5 6h1v1H5zM8 6h1v1H8zM3 7h1v1H3zM5 7h1v1H5zM8 7h1v1H8zM3 8h1v1H3zM5 8h1v1H5zM7 8h2v1H7zM3 9h1v1H3zM5 9h3v1H5zM4 10h2v1H4z",
-  stop: "M2 2h8v1H2zM2 3h8v1H2zM2 4h8v1H2zM2 5h8v1H2zM2 6h8v1H2zM2 7h8v1H2zM2 8h8v1H2zM2 9h8v1H2z",
-  microphone: "M4 0h4v1H4zM3 1h6v1H3zM3 2h6v1H3zM3 3h6v1H3zM3 4h6v1H3zM1 5h1v1H1zM3 5h6v1H3zM10 5h1v1H10zM1 6h1v1H1zM3 6h6v1H3zM10 6h1v1H10zM1 7h1v1H1zM4 7h4v1H4zM10 7h1v1H10zM2 8h1v1H2zM9 8h1v1H9zM3 9h6v1H3zM5 10h2v1H5zM3 11h6v1H3z",
-  send: "M7 2h1v1H7zM7 3h2v1H7zM7 4h3v1H7zM0 5h11v1H0zM0 6h11v1H0zM7 7h3v1H7zM7 8h2v1H7zM7 9h1v1H7z",
-  retry: "M3 1h5v1H3zM9 1h1v1H9zM2 2h2v1H2zM7 2h4v1H7zM1 3h2v1H1zM8 3h3v1H8zM1 4h1v1H1zM7 4h4v1H7zM1 5h1v1H1zM1 6h1v1H1zM1 7h1v1H1zM9 7h1v1H9zM1 8h2v1H1zM8 8h2v1H8zM2 9h2v1H2zM7 9h2v1H7zM3 10h5v1H3z",
-  expand: "M2 3h1v1H2zM9 3h1v1H9zM1 4h2v1H1zM9 4h2v1H9zM0 5h12v1H0zM0 6h12v1H0zM1 7h2v1H1zM9 7h2v1H9zM2 8h1v1H2zM9 8h1v1H9z",
-  collapse: "M2 3h1v1H2zM9 3h1v1H9zM2 4h2v1H2zM8 4h2v1H8zM0 5h5v1H0zM7 5h5v1H7zM0 6h5v1H0zM7 6h5v1H7zM2 7h2v1H2zM8 7h2v1H8zM2 8h1v1H2zM9 8h1v1H9z",
-  pencil: "M9 0h2v1H9zM8 1h1v1H8zM11 1h1v1H11zM7 2h1v1H7zM10 2h2v1H10zM6 3h1v1H6zM9 3h2v1H9zM5 4h1v1H5zM8 4h2v1H8zM4 5h1v1H4zM7 5h2v1H7zM3 6h1v1H3zM6 6h2v1H6zM2 7h1v1H2zM5 7h2v1H5zM1 8h4v1H1zM1 9h3v1H1zM1 10h2v1H1z",
-  book: "M1 1h4v1H1zM7 1h4v1H7zM0 2h1v1H0zM5 2h2v1H5zM11 2h1v1H11zM0 3h1v1H0zM2 3h2v1H2zM5 3h2v1H5zM8 3h2v1H8zM11 3h1v1H11zM0 4h1v1H0zM5 4h2v1H5zM11 4h1v1H11zM0 5h1v1H0zM2 5h2v1H2zM5 5h2v1H5zM8 5h2v1H8zM11 5h1v1H11zM0 6h1v1H0zM5 6h2v1H5zM11 6h1v1H11zM0 7h1v1H0zM2 7h2v1H2zM5 7h2v1H5zM8 7h2v1H8zM11 7h1v1H11zM0 8h1v1H0zM5 8h2v1H5zM11 8h1v1H11zM1 9h4v1H1zM7 9h4v1H7zM5 10h2v1H5z",
-  magnifier: "M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v1H0zM3 2h2v1H3zM7 2h1v1H7zM0 3h1v1H0zM2 3h1v1H2zM7 3h1v1H7zM0 4h1v1H0zM2 4h1v1H2zM7 4h1v1H7zM0 5h1v1H0zM7 5h1v1H7zM1 6h1v1H1zM6 6h2v1H6zM2 7h4v1H2zM7 7h2v1H7zM7 8h3v1H7zM8 9h3v1H8zM9 10h2v1H9z",
-  terminal: "M0 0h12v1H0zM0 1h1v1H0zM11 1h1v1H11zM0 2h12v1H0zM0 3h1v1H0zM11 3h1v1H11zM0 4h1v1H0zM2 4h1v1H2zM11 4h1v1H11zM0 5h1v1H0zM3 5h1v1H3zM11 5h1v1H11zM0 6h1v1H0zM4 6h1v1H4zM11 6h1v1H11zM0 7h1v1H0zM3 7h1v1H3zM11 7h1v1H11zM0 8h1v1H0zM2 8h1v1H2zM5 8h4v1H5zM11 8h1v1H11zM0 9h1v1H0zM11 9h1v1H11zM0 10h12v1H0z",
-  flask: "M3 0h6v1H3zM4 1h1v1H4zM7 1h1v1H7zM4 2h1v1H4zM7 2h1v1H7zM4 3h1v1H4zM7 3h1v1H7zM3 4h1v1H3zM8 4h1v1H8zM2 5h1v1H2zM9 5h1v1H9zM1 6h1v1H1zM3 6h6v1H3zM10 6h1v1H10zM0 7h1v1H0zM2 7h8v1H2zM11 7h1v1H11zM0 8h1v1H0zM2 8h2v1H2zM5 8h5v1H5zM11 8h1v1H11zM0 9h1v1H0zM2 9h5v1H2zM8 9h2v1H8zM11 9h1v1H11zM1 10h10v1H1z",
-  globe: "M3 0h6v1H3zM2 1h1v1H2zM5 1h2v1H5zM9 1h1v1H9zM1 2h1v1H1zM4 2h1v1H4zM7 2h1v1H7zM10 2h1v1H10zM0 3h1v1H0zM4 3h1v1H4zM7 3h1v1H7zM11 3h1v1H11zM0 4h12v1H0zM0 5h1v1H0zM4 5h1v1H4zM7 5h1v1H7zM11 5h1v1H11zM0 6h1v1H0zM4 6h1v1H4zM7 6h1v1H7zM11 6h1v1H11zM0 7h12v1H0zM0 8h1v1H0zM4 8h1v1H4zM7 8h1v1H7zM11 8h1v1H11zM1 9h1v1H1zM4 9h1v1H4zM7 9h1v1H7zM10 9h1v1H10zM2 10h1v1H2zM5 10h2v1H5zM9 10h1v1H9zM3 11h6v1H3z",
-  box: "M0 1h12v1H0zM0 2h1v1H0zM11 2h1v1H11zM0 3h12v1H0zM1 4h1v1H1zM10 4h1v1H10zM1 5h1v1H1zM4 5h4v1H4zM10 5h1v1H10zM1 6h1v1H1zM10 6h1v1H10zM1 7h1v1H1zM10 7h1v1H10zM1 8h1v1H1zM10 8h1v1H10zM1 9h1v1H1zM10 9h1v1H10zM1 10h10v1H1z",
-  note: "M1 0h8v1H1zM1 1h1v1H1zM8 1h2v1H8zM1 2h1v1H1zM3 2h4v1H3zM8 2h1v1H8zM10 2h1v1H10zM1 3h1v1H1zM8 3h4v1H8zM1 4h1v1H1zM3 4h6v1H3zM11 4h1v1H11zM1 5h1v1H1zM11 5h1v1H11zM1 6h1v1H1zM3 6h6v1H3zM11 6h1v1H11zM1 7h1v1H1zM11 7h1v1H11zM1 8h1v1H1zM3 8h5v1H3zM11 8h1v1H11zM1 9h1v1H1zM11 9h1v1H11zM1 10h11v1H1z",
-  clock: "M3 0h6v1H3zM2 1h1v1H2zM9 1h1v1H9zM1 2h1v1H1zM5 2h2v1H5zM10 2h1v1H10zM0 3h1v1H0zM5 3h2v1H5zM11 3h1v1H11zM0 4h1v1H0zM5 4h2v1H5zM11 4h1v1H11zM0 5h1v1H0zM5 5h4v1H5zM11 5h1v1H11zM0 6h1v1H0zM11 6h1v1H11zM0 7h1v1H0zM11 7h1v1H11zM0 8h1v1H0zM11 8h1v1H11zM1 9h1v1H1zM10 9h1v1H10zM2 10h1v1H2zM9 10h1v1H9zM3 11h6v1H3z",
-  eye: "M3 2h6v1H3zM1 3h2v1H1zM9 3h2v1H9zM0 4h1v1H0zM5 4h2v1H5zM11 4h1v1H11zM0 5h1v1H0zM4 5h4v1H4zM11 5h1v1H11zM0 6h1v1H0zM5 6h2v1H5zM11 6h1v1H11zM1 7h2v1H1zM9 7h2v1H9zM3 8h6v1H3z",
-  trash: "M4 0h4v1H4zM1 1h10v1H1zM2 3h8v1H2zM2 4h1v6H2zM9 4h1v6H9zM4 5h1v4H4zM7 5h1v4H7zM2 10h8v1H2z",
-  gear: "M5 0h2v1H5zM2 1h1v1H2zM5 1h2v1H5zM9 1h1v1H9zM1 2h10v1H1zM2 3h2v1H2zM8 3h2v1H8zM2 4h1v1H2zM5 4h2v1H5zM9 4h1v1H9zM0 5h3v1H0zM4 5h1v1H4zM7 5h1v1H7zM9 5h3v1H9zM0 6h3v1H0zM4 6h1v1H4zM7 6h1v1H7zM9 6h3v1H9zM2 7h1v1H2zM5 7h2v1H5zM9 7h1v1H9zM2 8h2v1H2zM8 8h2v1H8zM1 9h10v1H1zM2 10h1v1H2zM5 10h2v1H5zM9 10h1v1H9zM5 11h2v1H5z",
-};
+import {
+  ArrowDown,
+  Attachment,
+  BookOpen,
+  Bookmark,
+  Bug,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Clock,
+  Close,
+  Collapse,
+  Copy,
+  Download,
+  Expand,
+  ExternalLink,
+  Eye,
+  File,
+  Folder,
+  Gear,
+  Globe,
+  Message,
+  Mic,
+  Note,
+  Package,
+  Pause,
+  Pencil,
+  Play,
+  Plus,
+  QuoteTextInline,
+  Reload,
+  Robot,
+  Scale,
+  Search,
+  Send,
+  Sparkles,
+  StopSolid,
+  Terminal,
+  TestTube,
+  ThumbsDown,
+  ThumbsUp,
+  Trash,
+  Undo,
+  Volume3,
+} from "pixelarticons/react";
+import type { SVGProps } from "react";
 
-export type PixelIconName = keyof typeof PATHS;
-
-export function PixelIcon({ name }: { name: PixelIconName }) {
+/* pixelarticons não tem a seta "para dentro" que volta da tela cheia; desenhada no mesmo grid 24×24. */
+function Windowed(props: SVGProps<SVGSVGElement>) {
   return (
-    <svg className="pixel-icon block size-[1.2rem] flex-none" viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
-      <path d={PATHS[name]} fill="currentColor" />
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M19 3h2v2h-2zM17 5h2v2h-2zM15 7h2v2h-2zM13 3h2v8h-2zM15 9h6v2h-6zM3 19h2v2H3zM5 17h2v2H5zM7 15h2v2H7zM9 13h2v8H9zM3 13h6v2H3z" />
     </svg>
   );
+}
+
+/** Nomes curtos para os ícones que o kit usa. Para qualquer outro, importe direto de `pixelarticons/react`. */
+const ICONS = {
+  speaker: Volume3,
+  fullscreen: Scale,
+  windowed: Windowed,
+  attach: Attachment,
+  stop: StopSolid,
+  microphone: Mic,
+  send: Send,
+  retry: Reload,
+  expand: Expand,
+  collapse: Collapse,
+  pencil: Pencil,
+  book: BookOpen,
+  magnifier: Search,
+  terminal: Terminal,
+  flask: TestTube,
+  globe: Globe,
+  box: Package,
+  note: Note,
+  clock: Clock,
+  eye: Eye,
+  trash: Trash,
+  gear: Gear,
+  copy: Copy,
+  check: Check,
+  "thumb-up": ThumbsUp,
+  "thumb-down": ThumbsDown,
+  "arrow-down": ArrowDown,
+  plus: Plus,
+  play: Play,
+  pause: Pause,
+  download: Download,
+  close: Close,
+  folder: Folder,
+  file: File,
+  "external-link": ExternalLink,
+  "chevron-left": ChevronLeft,
+  "chevron-right": ChevronRight,
+  "chevron-down": ChevronDown,
+  quote: QuoteTextInline,
+  bookmark: Bookmark,
+  message: Message,
+  robot: Robot,
+  sparkles: Sparkles,
+  bug: Bug,
+  undo: Undo,
+};
+
+export type PixelIconName = keyof typeof ICONS;
+
+export function PixelIcon({ name }: { name: PixelIconName }) {
+  const Icon = ICONS[name];
+  return <Icon className="pixel-icon block size-[1.25rem] flex-none" width={undefined} height={undefined} shapeRendering="crispEdges" aria-hidden="true" />;
 }

@@ -4,7 +4,7 @@ import { Field, Form, Input, Textarea } from "../src/components/form";
 import { Select } from "../src/components/select";
 import { Window } from "../src/components/window";
 
-const meta = { title: "Form", component: Form } satisfies Meta<typeof Form>;
+const meta = { title: "Componentes/Form", component: Form } satisfies Meta<typeof Form>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

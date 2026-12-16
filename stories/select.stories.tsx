@@ -8,7 +8,7 @@ const options = [
 ];
 
 const meta = {
-  title: "Select",
+  title: "Componentes/Select",
   component: Select,
   args: { options },
   decorators: [(Story) => <div className="h-52 max-w-sm"><Story /></div>],

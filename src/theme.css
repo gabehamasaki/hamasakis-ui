@@ -18,6 +18,12 @@
 
 /* Contorno de 3px com os cantos abertos, desenhado por quatro sombras.
    --pixel-line troca a cor do contorno (ex.: [--pixel-line:var(--danger)] num campo inválido). */
+/* Não herda: o contorno colorido de um elemento não vaza para os botões e blocos dentro dele. */
+@property --pixel-line {
+  syntax: "*";
+  inherits: false;
+}
+
 @utility pixel-box {
   box-shadow:
     0 -3px var(--pixel-line, var(--line)),
@@ -91,4 +97,27 @@
 ::-webkit-scrollbar-thumb:active {
   background: var(--lamp-shade);
   box-shadow: none;
+}
+
+/* Pisca em degraus (sem transição suave), para indicadores de digitação e cursor. */
+@keyframes pixel-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@utility animate-pixel-blink {
+  animation: pixel-blink 1s steps(1) infinite;
+}
+
+/* Brilho que atravessa o texto em degraus: "pensando", títulos em streaming. */
+@keyframes pixel-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
+
+@utility animate-pixel-shimmer {
+  color: transparent;
+  background: linear-gradient(90deg, var(--soft) 0 40%, var(--text) 40% 48%, var(--lamp) 48% 52%, var(--text) 52% 60%, var(--soft) 60% 100%) 0 0 / 300% 100%;
+  background-clip: text;
+  animation: pixel-shimmer 1.6s steps(16) infinite;
 }

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Accordion, Collapsible } from "../src/components/accordion";
 import { Alert, AlertDescription, AlertTitle } from "../src/components/alert";
 import { AspectRatio } from "../src/components/aspect-ratio";
-import { Avatar } from "../src/components/avatar";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "../src/components/breadcrumb";
 import { Button } from "../src/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../src/components/card";
@@ -13,7 +12,7 @@ import { Separator } from "../src/components/separator";
 import { Skeleton } from "../src/components/skeleton";
 import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from "../src/components/table";
 
-const meta = { title: "Display", decorators: [(Story) => <div className="max-w-md"><Story /></div>] } satisfies Meta;
+const meta = { title: "Componentes/Display", decorators: [(Story) => <div className="max-w-md"><Story /></div>] } satisfies Meta;
 
 export default meta;
 type Story = StoryObj;
@@ -38,18 +37,6 @@ export const AlertStory: Story = {
     <div className="flex flex-col gap-3">
       <Alert><AlertTitle>Atualização</AlertTitle><AlertDescription>Versão 1.20 disponível.</AlertDescription></Alert>
       <Alert variant="destructive"><AlertTitle>Erro</AlertTitle><AlertDescription>Falha ao conectar.</AlertDescription></Alert>
-    </div>
-  ),
-};
-
-export const AvatarStory: Story = {
-  name: "Avatar",
-  render: () => (
-    <div className="flex items-center">
-      <Avatar fallback="hg" size="sm" />
-      <Avatar fallback="hg" />
-      <Avatar fallback="hg" size="lg" />
-      <Avatar fallback="x" src="/inexistente.png" />
     </div>
   ),
 };
