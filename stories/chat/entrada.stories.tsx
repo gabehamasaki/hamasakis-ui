@@ -116,3 +116,19 @@ function VoiceDemo() {
 }
 
 export const Ditado: Story = { render: () => <VoiceDemo /> };
+
+function MenuDemo() {
+  const [text, setText] = useState("/");
+  return (
+    <Composer
+      value={text}
+      onValueChange={setText}
+      onSubmit={() => setText("")}
+      menu={<ul role="listbox" aria-label="Skills" className="pixel-box absolute bottom-full left-0 mb-1 bg-window p-1 text-sm"><li role="option" aria-selected>/revisar</li></ul>}
+      textareaProps={{ "aria-label": "Tarefa", onKeyDown: (event) => event.key === "Escape" && setText("") }}
+      submitDisabled={text === ""}
+    />
+  );
+}
+
+export const MenuEAcoes: Story = { name: "Composer com menu e props do campo", render: () => <MenuDemo /> };
