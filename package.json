@@ -1,0 +1,19 @@
+{
+  "name": "hamasakis-ui",
+  "version": "0.1.0",
+  "description": "Kit de UI pixel-art do Hamasakis: tokens, primitivos CSS, ícones e tema.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "exports": {
+    "./tokens.css": "./src/tokens.css",
+    "./base.css": "./src/base.css",
+    "./pixel-icon": "./src/pixel-icon.tsx",
+    "./theme": "./src/theme.ts"
+  },
+  "files": ["src"],
+  "peerDependencies": { "react": ">=19" },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/pixelify-sans": "^5.3.1"
+  }
+}
