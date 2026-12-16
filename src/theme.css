@@ -16,13 +16,44 @@
   --font-display: var(--display);
 }
 
-/* Contorno de 3px com os cantos abertos, desenhado por quatro sombras. */
+/* Contorno de 3px com os cantos abertos, desenhado por quatro sombras.
+   --pixel-line troca a cor do contorno (ex.: [--pixel-line:var(--danger)] num campo inválido). */
 @utility pixel-box {
   box-shadow:
-    0 -3px var(--line),
-    0 3px var(--line),
-    -3px 0 var(--line),
-    3px 0 var(--line);
+    0 -3px var(--pixel-line, var(--line)),
+    0 3px var(--pixel-line, var(--line)),
+    -3px 0 var(--pixel-line, var(--line)),
+    3px 0 var(--pixel-line, var(--line));
+}
+
+/* Afundado: contorno + sombra no topo, para campos e trilhos (input, checkbox, progress). */
+@utility pixel-well {
+  box-shadow:
+    0 -3px var(--pixel-line, var(--line)),
+    0 3px var(--pixel-line, var(--line)),
+    -3px 0 var(--pixel-line, var(--line)),
+    3px 0 var(--pixel-line, var(--line)),
+    inset 0 3px 0 rgb(0 0 0 / 0.25);
+}
+
+/* Em relevo: contorno + base escura, como uma tecla pequena (badge, toggle, kbd). */
+@utility pixel-raised {
+  box-shadow:
+    0 -3px var(--pixel-line, var(--line)),
+    0 3px var(--pixel-line, var(--line)),
+    -3px 0 var(--pixel-line, var(--line)),
+    3px 0 var(--pixel-line, var(--line)),
+    inset 0 -3px 0 rgb(0 0 0 / 0.25);
+}
+
+/* Flutuante: contorno + sombra dura deslocada, para o que abre por cima (menus, tooltip, diálogos). */
+@utility pixel-float {
+  box-shadow:
+    0 -3px var(--pixel-line, var(--line)),
+    0 3px var(--pixel-line, var(--line)),
+    -3px 0 var(--pixel-line, var(--line)),
+    3px 0 var(--pixel-line, var(--line)),
+    6px 6px 0 rgb(0 0 0 / 0.35);
 }
 
 /* O sistema desenha a lista do select em cinza, fora das duas paletas. */

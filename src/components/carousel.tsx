@@ -59,7 +59,7 @@ export function Carousel({
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
     >
-      <div ref={viewport} className={cn("overflow-hidden", framed && "border-2 border-line")}>
+      <div ref={viewport} className={cn("overflow-hidden", framed && "pixel-box m-[3px]")}>
         <div className="-ml-4 flex">
           {children.map((child, index) => (
             <div key={index} className={cn("min-w-0 shrink-0 grow-0 pl-4", basis[slidesPerView])}>
@@ -72,7 +72,7 @@ export function Carousel({
         <div className={cn("flex items-center gap-2", dots ? "justify-center" : "justify-end")}>
           <Button size="sm" aria-label="Anterior" onClick={() => api?.scrollPrev()}>◂</Button>
           {dots && (
-            <div className="flex gap-1.5">
+            <div className="flex gap-1">
               {children.map((_, index) => (
                 <button
                   key={index}
@@ -80,7 +80,7 @@ export function Carousel({
                   aria-label={`Slide ${index + 1}`}
                   aria-current={index === selected}
                   onClick={() => api?.scrollTo(index)}
-                  className={cn("size-3 cursor-pointer border-2 border-line", index === selected ? "bg-lamp" : "bg-well hover:bg-bar")}
+                  className={cn("pixel-box m-[3px] size-2.5 cursor-pointer", index === selected ? "bg-lamp" : "bg-well hover:bg-bar")}
                 />
               ))}
             </div>

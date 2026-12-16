@@ -24,7 +24,7 @@ function OTPSlot({ char, isActive, hasFakeCaret }: SlotProps) {
   return (
     <div
       className={cn(
-        "grid size-10 place-items-center border-2 border-line bg-well font-display text-lg",
+        "pixel-well m-[3px] grid size-10 place-items-center bg-well font-display text-lg",
         isActive && "border-lamp-shade bg-bar",
       )}
     >

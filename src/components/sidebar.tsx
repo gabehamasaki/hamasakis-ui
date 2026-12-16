@@ -26,8 +26,8 @@ export function SidebarItem({ active, className, ...props }: SidebarItemProps) {
       type="button"
       aria-current={active ? "page" : undefined}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-2 border-2 border-transparent px-2 py-1.5 text-left hover:bg-bar",
-        active && "border-line bg-lamp font-bold text-on-lamp hover:bg-lamp",
+        "flex w-full cursor-pointer items-center gap-2 px-2 py-1.5 text-left hover:bg-bar",
+        active && "pixel-raised bg-lamp font-bold text-on-lamp hover:bg-lamp",
         className,
       )}
       {...props}

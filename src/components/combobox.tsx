@@ -33,7 +33,7 @@ export function Combobox({
         role="combobox"
         aria-expanded={open}
         className={cn(
-          "flex w-full cursor-pointer items-center justify-between gap-2 border-2 border-line bg-well px-2 py-[7px] text-left",
+          "pixel-well flex w-full cursor-pointer items-center justify-between gap-2 bg-well px-2 py-[7px] text-left",
           !selected && "text-soft",
           className,
         )}

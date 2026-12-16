@@ -22,10 +22,10 @@ export function Slider({ value, defaultValue, onValueChange, className, ...props
       className={cn("relative flex h-5 w-full touch-none items-center select-none data-[disabled]:opacity-60", className)}
       {...props}
     >
-      <Radix.Track className="relative h-2.5 grow border-2 border-line bg-well">
+      <Radix.Track className="pixel-well relative mx-[3px] h-2.5 grow bg-well">
         <Radix.Range className="absolute h-full bg-lamp" />
       </Radix.Track>
-      <Radix.Thumb aria-label={props["aria-label"]} className="block h-5 w-3.5 cursor-pointer border-2 border-line bg-lamp" />
+      <Radix.Thumb aria-label={props["aria-label"]} className="pixel-raised block h-5 w-3.5 cursor-pointer bg-lamp" />
     </Radix.Root>
   );
 }

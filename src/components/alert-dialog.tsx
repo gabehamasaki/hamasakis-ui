@@ -25,7 +25,7 @@ export function AlertDialogContent({
   return (
     <Radix.Portal>
       <Radix.Overlay className="fixed inset-0 z-40 bg-black/50" />
-      <Radix.Content className="pixel-box fixed top-1/2 left-1/2 z-50 flex w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 bg-window p-4 text-text">
+      <Radix.Content className="pixel-float fixed top-1/2 left-1/2 z-50 flex w-[min(28rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 bg-window p-4 text-text">
         <Radix.Title className="font-display text-xl/tight font-semibold">{title}</Radix.Title>
         <Radix.Description>{description}</Radix.Description>
         <div className="flex justify-end">

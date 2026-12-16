@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
 const control =
-  "w-full min-w-0 rounded-none border-2 bg-well px-2 py-[7px] font-normal text-text disabled:opacity-60";
+  "pixel-well w-full min-w-0 rounded-none border-0 bg-well px-2 py-[7px] font-normal text-text disabled:opacity-60";
 
 export function Form({ className, ...props }: ComponentProps<"form">) {
   return <form className={cn("flex flex-col gap-3", className)} {...props} />;
@@ -33,11 +33,11 @@ export function Field({ label, hint, error, children }: FieldProps) {
 type InvalidProp = { invalid?: boolean };
 
 export function Input({ invalid, className, ...props }: ComponentProps<"input"> & InvalidProp) {
-  return <input aria-invalid={invalid} className={cn(control, invalid ? "border-danger" : "border-line", className)} {...props} />;
+  return <input aria-invalid={invalid} className={cn(control, invalid && "[--pixel-line:var(--danger)]", className)} {...props} />;
 }
 
 export function Textarea({ invalid, className, ...props }: ComponentProps<"textarea"> & InvalidProp) {
   return (
-    <textarea aria-invalid={invalid} className={cn(control, "resize-y", invalid ? "border-danger" : "border-line", className)} {...props} />
+    <textarea aria-invalid={invalid} className={cn(control, "resize-y", invalid && "[--pixel-line:var(--danger)]", className)} {...props} />
   );
 }

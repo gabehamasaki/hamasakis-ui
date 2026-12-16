@@ -18,7 +18,7 @@ export function Tabs({ options, value, onValueChange, className }: TabsProps) {
           <Radix.Trigger
             key={option.value}
             value={option.value}
-            className="cursor-pointer px-2.5 py-1 hover:bg-bar/60 data-[state=active]:bg-bar data-[state=active]:font-bold"
+            className="m-[3px] cursor-pointer px-2.5 py-1 hover:bg-bar/60 data-[state=active]:pixel-raised data-[state=active]:bg-key data-[state=active]:font-bold"
           >
             {option.label}
           </Radix.Trigger>

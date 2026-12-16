@@ -21,7 +21,7 @@ export function RadioGroup({ options, className, ...props }: RadioGroupProps) {
           <Radix.Item
             value={option.value}
             disabled={option.disabled}
-            className="grid size-5 flex-none cursor-pointer place-items-center border-2 border-line bg-well data-[disabled]:cursor-default"
+            className="pixel-well m-[3px] grid size-5 flex-none cursor-pointer place-items-center bg-well data-[disabled]:cursor-default"
           >
             <Radix.Indicator className="block size-2 bg-lamp" />
           </Radix.Item>

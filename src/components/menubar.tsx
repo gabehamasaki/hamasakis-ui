@@ -4,7 +4,7 @@ import { cn } from "./cn";
 import { menuItem, menuSeparator, surface } from "./overlay-styles";
 
 export function Menubar({ className, ...props }: ComponentProps<typeof Radix.Root>) {
-  return <Radix.Root className={cn("flex border-2 border-line bg-bar p-0.5", className)} {...props} />;
+  return <Radix.Root className={cn("pixel-box m-[3px] flex bg-bar p-0.5", className)} {...props} />;
 }
 
 export const MenubarMenu = Radix.Menu;

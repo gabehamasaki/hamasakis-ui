@@ -28,7 +28,7 @@ export type AccordionItem = { value: string; title: ReactNode; content: ReactNod
 
 export function Accordion({ items, className }: { items: AccordionItem[]; className?: string }) {
   return (
-    <RadixAccordion.Root type="single" collapsible className={cn("border-2 border-line bg-well px-3", className)}>
+    <RadixAccordion.Root type="single" collapsible className={cn("pixel-well m-[3px] bg-well px-3 pt-[3px]", className)}>
       {items.map((item) => (
         <RadixAccordion.Item key={item.value} value={item.value} className="border-b border-line/30 last:border-b-0">
           <RadixAccordion.Header>
