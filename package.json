@@ -14,7 +14,8 @@
     "./form": "./src/components/form.tsx",
     "./theme-provider": "./src/components/theme-provider.tsx",
     "./cn": "./src/components/cn.ts",
-    "./theme.css": "./src/theme.css"
+    "./theme.css": "./src/theme.css",
+    "./select": "./src/components/select.tsx"
   },
   "files": [
     "src"

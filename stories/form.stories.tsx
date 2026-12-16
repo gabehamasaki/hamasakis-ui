@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button } from "../src/components/button";
-import { Field, Form, Input, Select, Textarea } from "../src/components/form";
+import { Field, Form, Input, Textarea } from "../src/components/form";
+import { Select } from "../src/components/select";
 import { Window } from "../src/components/window";
 
 const meta = { title: "Form", component: Form } satisfies Meta<typeof Form>;
@@ -15,10 +16,14 @@ export const Complete: Story = {
         <Form>
           <Field label="Nome" hint="Aparece na porta"><Input defaultValue="Escritório" /></Field>
           <Field label="Tipo">
-            <Select>
-              <option>Claude</option>
-              <option>Antigravity</option>
-            </Select>
+            <Select
+              name="kind"
+              defaultValue="claude"
+              options={[
+                { value: "claude", label: "Claude" },
+                { value: "antigravity", label: "Antigravity" },
+              ]}
+            />
           </Field>
           <Field label="Notas"><Textarea rows={3} /></Field>
           <div className="flex">

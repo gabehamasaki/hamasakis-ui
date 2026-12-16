@@ -8,7 +8,7 @@ export type WindowProps = ComponentProps<"section"> & {
 export function Window({ title, className, children, ...props }: WindowProps) {
   return (
     <section
-      className={cn("pixel-box m-[3px] flex flex-col gap-3 overflow-y-auto bg-window px-3.5 pb-3.5", className)}
+      className={cn("pixel-box m-[3px] flex flex-col gap-3 overflow-y-auto bg-window px-3.5 pb-3.5", !title && "pt-3.5", className)}
       {...props}
     >
       {title && (

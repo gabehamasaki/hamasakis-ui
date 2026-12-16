@@ -56,17 +56,22 @@ Estilo shadcn/MUI: props tipadas, `className` para estender, tokens como utilit�
 ```tsx
 import { Window } from "hamasakis-ui/window";
 import { Button } from "hamasakis-ui/button";
-import { Form, Field, Input, Select, Textarea } from "hamasakis-ui/form";
+import { Form, Field, Input, Textarea } from "hamasakis-ui/form";
+import { Select } from "hamasakis-ui/select";
 
 <Window title="Nova sala">
   <Form onSubmit={save}>
     <Field label="Nome" hint="Aparece na porta"><Input name="name" /></Field>
-    <Field label="Tipo"><Select name="kind">…</Select></Field>
+    <Field label="Tipo">
+      <Select name="kind" options={[{ value: "claude", label: "Claude" }]} />
+    </Field>
     <Button variant="primary" type="submit">Salvar</Button>
     <Button onClick={close}>Cancelar</Button>
   </Form>
 </Window>
 ```
+
+`Select` é próprio (lista no estilo pixel, teclado: setas, Enter, Esc, Home/End), não o do sistema; com `name` entra no `FormData`.
 
 `ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.
 
