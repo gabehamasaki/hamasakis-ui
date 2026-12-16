@@ -16,6 +16,7 @@
     "./cn": "./src/components/cn.ts",
     "./theme.css": "./src/theme.css",
     "./select": "./src/components/select.tsx",
+    "./cascade-select": "./src/components/cascade-select.tsx",
     "./tabs": "./src/components/tabs.tsx",
     "./notice": "./src/components/notice.tsx",
     "./bubble": "./src/components/bubble.tsx",

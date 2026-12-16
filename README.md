@@ -133,6 +133,8 @@ import { Composer } from "hamasakis-ui/chat/composer";
 
 `Select` usa o do Radix (lista no estilo pixel, não a do sistema); com `name` entra no `FormData`.
 
+`CascadeSelect` (`hamasakis-ui/cascade-select`) escolhe em colunas que se abrem uma após a outra (provedor → modelo → esforço), com `options` em árvore e `value` como caminho (`["claude", "opus-5.5", "medium"]`). Teclado: ↑↓ na coluna, → entra na próxima, ← volta, Enter confirma a folha. `level` em uma opção desenha as barrinhas de intensidade.
+
 `ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente; `usePaletteContext()` faz o mesmo com a paleta.
 
 ### `base.css` (compatibilidade, sem Tailwind)
