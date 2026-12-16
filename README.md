@@ -71,6 +71,18 @@ import { Select } from "hamasakis-ui/select";
 </Window>
 ```
 
+Demais componentes (veja as variantes no Storybook):
+
+| Import | Componente | Variantes |
+| --- | --- | --- |
+| `hamasakis-ui/button` | `Button` | `variant`: default, primary, danger, ghost; `size`: sm, md; `icon` |
+| `hamasakis-ui/form` | `Field` (`hint`, `error`), `Input`/`Textarea` (`invalid`) | |
+| `hamasakis-ui/tabs` | `Tabs` | |
+| `hamasakis-ui/notice` | `Notice` | `variant`: info, error |
+| `hamasakis-ui/bubble` | `Bubble` | |
+| `hamasakis-ui/badge` | `Badge` | `variant`: default, lamp, danger |
+| `hamasakis-ui/dialog` | `Dialog` (`<dialog>` nativo) | |
+
 `Select` é próprio (lista no estilo pixel, teclado: setas, Enter, Esc, Home/End), não o do sistema; com `name` entra no `FormData`.
 
 `ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.

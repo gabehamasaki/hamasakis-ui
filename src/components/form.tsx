@@ -1,7 +1,8 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
-const control = "w-full min-w-0 rounded-none border-2 border-line bg-well px-2 py-[7px] font-normal text-text";
+const control =
+  "w-full min-w-0 rounded-none border-2 bg-well px-2 py-[7px] font-normal text-text disabled:opacity-60";
 
 export function Form({ className, ...props }: ComponentProps<"form">) {
   return <form className={cn("flex flex-col gap-3", className)} {...props} />;
@@ -10,23 +11,33 @@ export function Form({ className, ...props }: ComponentProps<"form">) {
 export type FieldProps = {
   label: string;
   hint?: string;
+  error?: string;
   children: ReactNode;
 };
 
-export function Field({ label, hint, children }: FieldProps) {
+export function Field({ label, hint, error, children }: FieldProps) {
   return (
     <label className="flex flex-col gap-1 font-semibold">
       {label}
       {children}
-      {hint && <small className="font-normal text-soft">{hint}</small>}
+      {hint && !error && <small className="font-normal text-soft">{hint}</small>}
+      {error && (
+        <small role="alert" className="font-normal text-danger-text">
+          {error}
+        </small>
+      )}
     </label>
   );
 }
 
-export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(control, className)} {...props} />;
+type InvalidProp = { invalid?: boolean };
+
+export function Input({ invalid, className, ...props }: ComponentProps<"input"> & InvalidProp) {
+  return <input aria-invalid={invalid} className={cn(control, invalid ? "border-danger" : "border-line", className)} {...props} />;
 }
 
-export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
-  return <textarea className={cn(control, "resize-y", className)} {...props} />;
+export function Textarea({ invalid, className, ...props }: ComponentProps<"textarea"> & InvalidProp) {
+  return (
+    <textarea aria-invalid={invalid} className={cn(control, "resize-y", invalid ? "border-danger" : "border-line", className)} {...props} />
+  );
 }

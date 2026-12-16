@@ -15,7 +15,12 @@
     "./theme-provider": "./src/components/theme-provider.tsx",
     "./cn": "./src/components/cn.ts",
     "./theme.css": "./src/theme.css",
-    "./select": "./src/components/select.tsx"
+    "./select": "./src/components/select.tsx",
+    "./tabs": "./src/components/tabs.tsx",
+    "./notice": "./src/components/notice.tsx",
+    "./bubble": "./src/components/bubble.tsx",
+    "./badge": "./src/components/badge.tsx",
+    "./dialog": "./src/components/dialog.tsx"
   },
   "files": [
     "src"

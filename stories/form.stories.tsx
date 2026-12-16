@@ -43,3 +43,11 @@ export const Disabled: Story = {
     </div>
   ),
 };
+
+export const WithError: Story = {
+  render: () => (
+    <div className="max-w-md">
+      <Field label="Nome" error="Informe um nome"><Input invalid defaultValue="" /></Field>
+    </div>
+  ),
+};
