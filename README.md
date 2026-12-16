@@ -85,6 +85,8 @@ Demais componentes (veja as variantes no Storybook):
 
 Sem dependências (HTML nativo): `Card`, `Alert`, `Avatar`, `Skeleton`, `Separator`, `Label`, `Progress`, `Table`, `Breadcrumb`, `Pagination`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`ToggleGroup`, `Kbd`, `Accordion`/`Collapsible` (sobre `<details>`), `AspectRatio`. Cada um em `hamasakis-ui/<nome-em-kebab>`.
 
+Overlays sobre [Radix UI](https://www.radix-ui.com) (foco, teclado e posicionamento prontos): `Tooltip` (envolva o app em `TooltipProvider`), `Popover`, `HoverCard`, `DropdownMenu`, `ContextMenu`, `Sheet`, `AlertDialog`, `ScrollArea` e `Toast` (monte `<Toaster />` uma vez e chame `toast("Salvo")` de qualquer lugar).
+
 `Select` é próprio (lista no estilo pixel, teclado: setas, Enter, Esc, Home/End), não o do sistema; com `name` entra no `FormData`.
 
 `ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.
