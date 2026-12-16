@@ -116,6 +116,14 @@ const [theme, choose] = useTheme();
 
 Respeita a escolha salva (`localStorage.theme`) e, sem ela, o tema do sistema.
 
+## Storybook
+
+```bash
+pnpm install && pnpm storybook   # http://localhost:6006
+```
+
+Stories em `stories/`, com alternância dia/noite na barra. Todo componente novo entra com story das suas variantes e estados.
+
 ## Como evoluir
 
 Peça nova entra aqui primeiro, depois os projetos sobem a versão. Versões em tags `vX.Y.Z`; consumidores fixam a tag.
