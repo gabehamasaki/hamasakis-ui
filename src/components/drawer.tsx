@@ -11,7 +11,7 @@ export function DrawerContent({ title, children }: { title: string; children: Re
       <Vaul.Overlay className="fixed inset-0 z-40 bg-black/50" />
       <Vaul.Content
         aria-describedby={undefined}
-        className="fixed inset-x-0 bottom-0 z-50 mx-auto flex max-w-xl flex-col gap-3 border-t-[3px] border-line bg-window p-4 text-text"
+        className="fixed inset-x-0 bottom-0 z-50 flex w-full flex-col gap-3 border-t-[3px] border-line bg-window p-4 text-text"
       >
         <div aria-hidden="true" className="mx-auto h-1.5 w-12 bg-line" />
         <Vaul.Title className="font-display text-xl/tight font-semibold">{title}</Vaul.Title>
