@@ -1,5 +1,5 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import { Window } from "./window";
+import { Dialog as Radix } from "radix-ui";
+import type { ReactNode } from "react";
 
 export type DialogProps = {
   open: boolean;
@@ -8,24 +8,21 @@ export type DialogProps = {
   children: ReactNode;
 };
 
-/** Modal sobre <dialog> nativo: foco preso, Esc e fundo escurecido de graça. */
 export function Dialog({ open, onClose, title, children }: DialogProps) {
-  const ref = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    if (!dialog) return;
-    if (open && !dialog.open) dialog.showModal();
-    if (!open && dialog.open) dialog.close();
-  }, [open]);
-
   return (
-    <dialog
-      ref={ref}
-      onClose={onClose}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] bg-transparent p-0 text-text backdrop:bg-black/50"
-    >
-      <Window title={title}>{children}</Window>
-    </dialog>
+    <Radix.Root open={open} onOpenChange={(next) => !next && onClose()}>
+      <Radix.Portal>
+        <Radix.Overlay className="fixed inset-0 z-40 bg-black/50" />
+        <Radix.Content
+          aria-describedby={undefined}
+          className="pixel-box fixed top-1/2 left-1/2 z-50 flex max-h-[90vh] w-[min(32rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col gap-3 overflow-y-auto bg-window px-3.5 pb-3.5 text-text"
+        >
+          <Radix.Title className="sticky top-0 z-1 -mx-3.5 border-b-[3px] border-line bg-bar px-3.5 py-2 font-display text-xl/tight font-semibold">
+            {title}
+          </Radix.Title>
+          {children}
+        </Radix.Content>
+      </Radix.Portal>
+    </Radix.Root>
   );
 }

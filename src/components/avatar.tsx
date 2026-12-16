@@ -1,9 +1,10 @@
-import { useState, type ComponentProps } from "react";
+import { Avatar as Radix } from "radix-ui";
+import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 const sizes = { sm: "size-6 text-xs", md: "size-9 text-sm", lg: "size-14 text-lg" };
 
-export type AvatarProps = ComponentProps<"span"> & {
+export type AvatarProps = ComponentProps<typeof Radix.Root> & {
   src?: string;
   alt?: string;
   fallback: string;
@@ -11,10 +12,8 @@ export type AvatarProps = ComponentProps<"span"> & {
 };
 
 export function Avatar({ src, alt = "", fallback, size = "md", className, ...props }: AvatarProps) {
-  const [broken, setBroken] = useState(false);
-  const showImage = src && !broken;
   return (
-    <span
+    <Radix.Root
       className={cn(
         "pixel-box m-[3px] inline-flex flex-none items-center justify-center overflow-hidden bg-bar font-display font-semibold",
         sizes[size],
@@ -22,11 +21,8 @@ export function Avatar({ src, alt = "", fallback, size = "md", className, ...pro
       )}
       {...props}
     >
-      {showImage ? (
-        <img src={src} alt={alt} onError={() => setBroken(true)} className="size-full object-cover [image-rendering:pixelated]" />
-      ) : (
-        fallback.slice(0, 2).toUpperCase()
-      )}
-    </span>
+      <Radix.Image src={src} alt={alt} className="size-full object-cover [image-rendering:pixelated]" />
+      <Radix.Fallback>{fallback.slice(0, 2).toUpperCase()}</Radix.Fallback>
+    </Radix.Root>
   );
 }

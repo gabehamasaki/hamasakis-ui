@@ -1,32 +1,42 @@
-import type { ComponentProps, ReactNode } from "react";
+import { Accordion as RadixAccordion, Collapsible as RadixCollapsible } from "radix-ui";
+import type { ReactNode } from "react";
 import { cn } from "./cn";
 
-/** Sobre <details> nativo: acessível e sem JS. Use `name` para abrir um item por vez. */
-export type CollapsibleProps = Omit<ComponentProps<"details">, "title"> & { title: ReactNode };
+const trigger =
+  "flex w-full cursor-pointer items-center justify-between py-2 text-left font-semibold hover:underline [&[data-state=open]>span]:rotate-180";
+const chevron = <span aria-hidden="true">▾</span>;
+
+export type CollapsibleProps = {
+  title: ReactNode;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  className?: string;
+  children: ReactNode;
+};
 
 export function Collapsible({ title, className, children, ...props }: CollapsibleProps) {
   return (
-    <details className={cn("group", className)} {...props}>
-      <summary className="flex cursor-pointer list-none items-center justify-between py-2 font-semibold hover:underline [&::-webkit-details-marker]:hidden">
-        {title}
-        <span aria-hidden="true" className="group-open:rotate-180">▾</span>
-      </summary>
-      <div className="pb-3">{children}</div>
-    </details>
+    <RadixCollapsible.Root className={className} {...props}>
+      <RadixCollapsible.Trigger className={trigger}>{title}{chevron}</RadixCollapsible.Trigger>
+      <RadixCollapsible.Content className="pb-3">{children}</RadixCollapsible.Content>
+    </RadixCollapsible.Root>
   );
 }
 
 export type AccordionItem = { value: string; title: ReactNode; content: ReactNode };
 
 export function Accordion({ items, className }: { items: AccordionItem[]; className?: string }) {
-  const group = "accordion";
   return (
-    <div className={cn("border-2 border-line bg-well px-3", className)}>
+    <RadixAccordion.Root type="single" collapsible className={cn("border-2 border-line bg-well px-3", className)}>
       {items.map((item) => (
-        <Collapsible key={item.value} name={group} title={item.title} className="border-b border-line/30 last:border-b-0">
-          {item.content}
-        </Collapsible>
+        <RadixAccordion.Item key={item.value} value={item.value} className="border-b border-line/30 last:border-b-0">
+          <RadixAccordion.Header>
+            <RadixAccordion.Trigger className={trigger}>{item.title}{chevron}</RadixAccordion.Trigger>
+          </RadixAccordion.Header>
+          <RadixAccordion.Content className="pb-3">{item.content}</RadixAccordion.Content>
+        </RadixAccordion.Item>
       ))}
-    </div>
+    </RadixAccordion.Root>
   );
 }

@@ -1,30 +1,12 @@
-import { useState, type ComponentProps } from "react";
+import { Toggle as RadixToggle, ToggleGroup as RadixGroup } from "radix-ui";
+import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
-const base =
-  "cursor-pointer border-2 border-line px-3 py-1 font-semibold disabled:cursor-default disabled:opacity-60";
+const item =
+  "cursor-pointer border-2 border-line bg-key px-3 py-1 font-semibold hover:brightness-105 data-[disabled]:cursor-default data-[disabled]:opacity-60 data-[state=on]:bg-lamp data-[state=on]:text-on-lamp";
 
-export type ToggleProps = Omit<ComponentProps<"button">, "onChange"> & {
-  pressed?: boolean;
-  defaultPressed?: boolean;
-  onPressedChange?: (pressed: boolean) => void;
-};
-
-export function Toggle({ pressed, defaultPressed = false, onPressedChange, className, ...props }: ToggleProps) {
-  const [inner, setInner] = useState(defaultPressed);
-  const on = pressed ?? inner;
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      className={cn(base, on ? "bg-lamp text-on-lamp" : "bg-key hover:brightness-105", className)}
-      onClick={() => {
-        setInner(!on);
-        onPressedChange?.(!on);
-      }}
-      {...props}
-    />
-  );
+export function Toggle({ className, ...props }: ComponentProps<typeof RadixToggle.Root>) {
+  return <RadixToggle.Root className={cn(item, className)} {...props} />;
 }
 
 export type ToggleGroupProps = {
@@ -36,18 +18,17 @@ export type ToggleGroupProps = {
 
 export function ToggleGroup({ options, value, onValueChange, className }: ToggleGroupProps) {
   return (
-    <div role="group" className={cn("inline-flex", className)}>
+    <RadixGroup.Root
+      type="single"
+      value={value}
+      onValueChange={(next) => next && onValueChange(next)}
+      className={cn("inline-flex", className)}
+    >
       {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={option.value === value}
-          className={cn(base, "-ml-0.5 first:ml-0", option.value === value ? "bg-lamp text-on-lamp" : "bg-key hover:brightness-105")}
-          onClick={() => onValueChange(option.value)}
-        >
+        <RadixGroup.Item key={option.value} value={option.value} className={cn(item, "-ml-0.5 first:ml-0")}>
           {option.label}
-        </button>
+        </RadixGroup.Item>
       ))}
-    </div>
+    </RadixGroup.Root>
   );
 }

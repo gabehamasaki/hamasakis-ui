@@ -1,5 +1,6 @@
+import { AspectRatio as Radix } from "radix-ui";
 import type { ComponentProps } from "react";
 
-export function AspectRatio({ ratio = 16 / 9, style, ...props }: ComponentProps<"div"> & { ratio?: number }) {
-  return <div style={{ aspectRatio: String(ratio), ...style }} {...props} />;
+export function AspectRatio(props: ComponentProps<typeof Radix.Root>) {
+  return <Radix.Root {...props} />;
 }

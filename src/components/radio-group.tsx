@@ -1,4 +1,5 @@
-import { useId, type ReactNode } from "react";
+import { RadioGroup as Radix } from "radix-ui";
+import type { ReactNode } from "react";
 import { cn } from "./cn";
 
 export type RadioOption = { value: string; label: ReactNode; disabled?: boolean };
@@ -12,25 +13,21 @@ export type RadioGroupProps = {
   className?: string;
 };
 
-export function RadioGroup({ options, value, defaultValue, onValueChange, name, className }: RadioGroupProps) {
-  const fallbackName = useId();
+export function RadioGroup({ options, className, ...props }: RadioGroupProps) {
   return (
-    <div role="radiogroup" className={cn("flex flex-col gap-2", className)}>
+    <Radix.Root className={cn("flex flex-col gap-2", className)} {...props}>
       {options.map((option) => (
-        <label key={option.value} className="flex cursor-pointer items-center gap-2">
-          <input
-            type="radio"
-            className="pixel-radio"
-            name={name ?? fallbackName}
+        <label key={option.value} className="flex cursor-pointer items-center gap-2 has-[:disabled]:opacity-60">
+          <Radix.Item
             value={option.value}
             disabled={option.disabled}
-            checked={value === undefined ? undefined : value === option.value}
-            defaultChecked={value === undefined ? defaultValue === option.value : undefined}
-            onChange={() => onValueChange?.(option.value)}
-          />
+            className="grid size-5 flex-none cursor-pointer place-items-center border-2 border-line bg-well data-[disabled]:cursor-default"
+          >
+            <Radix.Indicator className="block size-2 bg-lamp" />
+          </Radix.Item>
           {option.label}
         </label>
       ))}
-    </div>
+    </Radix.Root>
   );
 }
