@@ -122,7 +122,7 @@ Respeita a escolha salva (`localStorage.theme`) e, sem ela, o tema do sistema.
 pnpm install && pnpm storybook   # http://localhost:6006
 ```
 
-Stories em `stories/`, com alternância dia/noite na barra. Todo componente novo entra com story das suas variantes e estados.
+Stories em `stories/`, com alternância dia/noite na barra. Na Vercel o `vercel.json` publica o Storybook (`pnpm build-storybook` → `storybook-static`). Todo componente novo entra com story das suas variantes e estados.
 
 ## Como evoluir
 
