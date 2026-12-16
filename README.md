@@ -75,7 +75,7 @@ Demais componentes (veja as variantes no Storybook):
 
 | Import | Componente | Variantes |
 | --- | --- | --- |
-| `hamasakis-ui/button` | `Button` | `variant`: default, primary, danger, ghost; `size`: sm, md; `icon` |
+| `hamasakis-ui/button` | `Button` | `variant`: default, primary, danger, ghost; `size`: sm, md; `icon`; `asChild` (estiliza um `<a>`) |
 | `hamasakis-ui/form` | `Field` (`hint`, `error`), `Input`/`Textarea` (`invalid`) | |
 | `hamasakis-ui/tabs` | `Tabs` | |
 | `hamasakis-ui/notice` | `Notice` | `variant`: info, error |
