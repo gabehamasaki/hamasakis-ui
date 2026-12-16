@@ -6,7 +6,7 @@ export function NavigationMenu({ className, children, ...props }: ComponentProps
   return (
     <Radix.Root className={cn("relative flex", className)} {...props}>
       {children}
-      <Radix.Viewport className="absolute top-full left-0 z-50 mt-1 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] overflow-hidden border-2 border-line bg-well text-text" />
+      <Radix.Viewport className="absolute top-full left-0 z-50 mt-1 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] max-w-[calc(100vw-2rem)] overflow-hidden pixel-float bg-well text-text" />
     </Radix.Root>
   );
 }

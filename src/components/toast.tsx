@@ -32,7 +32,7 @@ export function Toaster() {
           key={item.id}
           onOpenChange={(open) => !open && emit(items.filter((other) => other.id !== item.id))}
           className={cn(
-            "pixel-box m-[3px] flex flex-col gap-0.5 border-l-4 bg-well px-3 py-2 text-text",
+            "pixel-float m-[3px] flex flex-col gap-0.5 border-l-4 bg-well px-3 py-2 text-text",
             item.variant === "destructive" ? "border-l-danger" : "border-l-lamp-shade",
           )}
         >

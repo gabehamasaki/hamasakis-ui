@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 export function ResizablePanelGroup({ className, ...props }: ComponentProps<typeof Group>) {
-  return <Group className={cn("border-2 border-line bg-well", className)} {...props} />;
+  return <Group className={cn("pixel-well m-[3px] bg-well", className)} {...props} />;
 }
 
 export const ResizablePanel = Panel;

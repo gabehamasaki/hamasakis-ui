@@ -5,7 +5,7 @@ import { cn } from "./cn";
 export function Progress({ value, max = 100, className, ...props }: ComponentProps<typeof Radix.Root>) {
   const percent = Math.min(100, Math.max(0, ((value ?? 0) / max) * 100));
   return (
-    <Radix.Root value={value} max={max} className={cn("h-4 w-full overflow-hidden border-2 border-line bg-well", className)} {...props}>
+    <Radix.Root value={value} max={max} className={cn("pixel-well m-[3px] h-4 overflow-hidden bg-well", className)} {...props}>
       <Radix.Indicator className="h-full bg-lamp" style={{ width: `${percent}%` }} />
     </Radix.Root>
   );

@@ -4,7 +4,7 @@ import { cn } from "./cn";
 export function Kbd({ className, ...props }: ComponentProps<"kbd">) {
   return (
     <kbd
-      className={cn("inline-block border-2 border-b-4 border-line bg-key px-1.5 font-mono text-xs/5", className)}
+      className={cn("pixel-raised mx-[3px] inline-block bg-key px-1.5 pb-px font-mono text-xs/5", className)}
       {...props}
     />
   );

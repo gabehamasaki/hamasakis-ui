@@ -3,13 +3,13 @@ import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
 export function Command({ className, ...props }: ComponentProps<typeof Cmdk>) {
-  return <Cmdk className={cn("flex flex-col border-2 border-line bg-well text-text", className)} {...props} />;
+  return <Cmdk className={cn("pixel-box flex flex-col bg-well text-text", className)} {...props} />;
 }
 
 export function CommandInput({ className, ...props }: ComponentProps<typeof Cmdk.Input>) {
   return (
     <Cmdk.Input
-      className={cn("w-full border-b-2 border-line bg-well px-3 py-2 outline-none placeholder:text-soft", className)}
+      className={cn("w-full border-b-[3px] border-line bg-well px-3 py-2 outline-none placeholder:text-soft", className)}
       {...props}
     />
   );

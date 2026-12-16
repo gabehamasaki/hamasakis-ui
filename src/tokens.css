@@ -9,7 +9,8 @@
   --display: "Pixelify Sans Variable", sans-serif;
 
   font-family: "Atkinson Hyperlegible Next Variable", sans-serif;
-  font-size: 15px;
+  /* Escala fluida: 15px até ~1024px de largura, 19px a partir de 1920px. Tudo em rem acompanha. */
+  font-size: clamp(15px, 10.4px + 0.45vw, 19px);
   line-height: 1.45;
   color: var(--text);
 }

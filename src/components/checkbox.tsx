@@ -6,7 +6,7 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof Radix.Ro
   return (
     <Radix.Root
       className={cn(
-        "grid size-5 flex-none cursor-pointer place-items-center border-2 border-line bg-well data-[disabled]:cursor-default data-[disabled]:opacity-60 data-[state=checked]:bg-lamp",
+        "pixel-well m-[3px] grid size-5 flex-none cursor-pointer place-items-center bg-well data-[disabled]:cursor-default data-[disabled]:opacity-60 data-[state=checked]:bg-lamp",
         className,
       )}
       {...props}

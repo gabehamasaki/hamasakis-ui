@@ -12,7 +12,7 @@ export type BadgeProps = ComponentProps<"span"> & { variant?: keyof typeof varia
 export function Badge({ variant = "default", className, ...props }: BadgeProps) {
   return (
     <span
-      className={cn("inline-block border-2 border-line px-1.5 text-xs/5 font-semibold", variants[variant], className)}
+      className={cn("pixel-raised mx-[3px] inline-block px-1.5 pb-px text-xs/5 font-semibold", variants[variant], className)}
       {...props}
     />
   );

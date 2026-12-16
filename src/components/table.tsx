@@ -3,14 +3,14 @@ import { cn } from "./cn";
 
 export function Table({ className, ...props }: ComponentProps<"table">) {
   return (
-    <div className="overflow-x-auto border-2 border-line bg-well">
+    <div className="pixel-box m-[3px] overflow-x-auto bg-well">
       <table className={cn("w-full border-collapse text-left", className)} {...props} />
     </div>
   );
 }
 
 export function TableHeader({ className, ...props }: ComponentProps<"thead">) {
-  return <thead className={cn("border-b-2 border-line bg-bar", className)} {...props} />;
+  return <thead className={cn("border-b-[3px] border-line bg-bar", className)} {...props} />;
 }
 
 export function TableBody(props: ComponentProps<"tbody">) {

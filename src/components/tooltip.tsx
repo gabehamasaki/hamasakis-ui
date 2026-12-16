@@ -17,7 +17,7 @@ export function Tooltip({ content, side = "top", children }: TooltipProps) {
         <Radix.Content
           side={side}
           sideOffset={6}
-          className="z-50 border-2 border-line bg-lamp px-2 py-1 text-sm font-semibold text-on-lamp"
+          className="pixel-float z-50 m-[3px] max-w-[calc(100vw-2rem)] bg-lamp px-2 py-1 text-sm font-semibold text-on-lamp"
         >
           {content}
         </Radix.Content>

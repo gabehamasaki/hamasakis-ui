@@ -20,8 +20,8 @@ export function PaginationLink({ active, className, ...props }: PaginationLinkPr
     <a
       aria-current={active ? "page" : undefined}
       className={cn(
-        "grid min-w-8 cursor-pointer place-items-center border-2 border-transparent px-2 py-1 hover:bg-bar",
-        active && "border-line bg-lamp font-bold text-on-lamp hover:bg-lamp",
+        "m-[3px] grid min-w-8 cursor-pointer place-items-center px-2 py-1 hover:bg-bar",
+        active && "pixel-raised bg-lamp font-bold text-on-lamp hover:bg-lamp",
         className,
       )}
       {...props}

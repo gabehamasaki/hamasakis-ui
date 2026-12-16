@@ -26,7 +26,17 @@ const preview: Preview = {
       );
     },
   ],
-  parameters: { layout: "fullscreen" },
+  parameters: {
+    layout: "fullscreen",
+    viewport: {
+      options: {
+        mobile: { name: "Celular", styles: { width: "375px", height: "740px" }, type: "mobile" },
+        tablet: { name: "Tablet", styles: { width: "820px", height: "1180px" }, type: "tablet" },
+        notebook: { name: "Notebook", styles: { width: "1366px", height: "768px" }, type: "desktop" },
+        desktop: { name: "Desktop", styles: { width: "1920px", height: "1080px" }, type: "desktop" },
+      },
+    },
+  },
 };
 
 export default preview;

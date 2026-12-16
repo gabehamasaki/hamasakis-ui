@@ -28,7 +28,7 @@ export type PixelIconName = keyof typeof PATHS;
 
 export function PixelIcon({ name }: { name: PixelIconName }) {
   return (
-    <svg className="pixel-icon block size-[18px] flex-none" viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
+    <svg className="pixel-icon block size-[1.2rem] flex-none" viewBox="0 0 12 12" shapeRendering="crispEdges" aria-hidden="true">
       <path d={PATHS[name]} fill="currentColor" />
     </svg>
   );

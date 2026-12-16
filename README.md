@@ -31,6 +31,8 @@ import { ThemeProvider } from "hamasakis-ui/theme-provider";
 startTheme(); // antes do primeiro render, evita flash de tema
 ```
 
+O `tokens.css` usa uma fonte base fluida (`clamp(15px, …, 19px)`): tudo em `rem` cresce com a tela, de 15px até ~1024px a 19px em 1920px ou mais.
+
 Projetos antigos sem Tailwind (o AgentHub hoje) usam `hamasakis-ui/base.css` com as classes `.window`, `.button`, `.form` no lugar do `theme.css`.
 
 ## O que tem
@@ -51,7 +53,16 @@ Variáveis CSS e as fontes. O tema vem de `data-theme="light|dark"` em `<html>`.
 
 ### Componentes (Tailwind)
 
-Estilo shadcn/MUI: props tipadas, `className` para estender, tokens como utilitários (`bg-window`, `text-soft`, `border-line`, `font-display`, `pixel-box`).
+Estilo shadcn/MUI: props tipadas, `className` para estender, tokens como utilitários (`bg-window`, `text-soft`, `border-line`, `font-display`).
+
+Utilitários pixel (cantos escalonados de 3px; `[--pixel-line:...]` troca a cor do contorno):
+
+| Utilitário | Uso |
+| --- | --- |
+| `pixel-box` | Só o contorno (janelas, cards, tabelas) |
+| `pixel-well` | Afundado: contorno + sombra no topo (inputs, checkbox, progress) |
+| `pixel-raised` | Em relevo: contorno + base escura (badge, toggle, kbd, aba ativa) |
+| `pixel-float` | Flutuante: contorno + sombra dura deslocada (menus, tooltip, diálogos, toast) |
 
 ```tsx
 import { Window } from "hamasakis-ui/window";
