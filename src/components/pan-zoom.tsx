@@ -19,17 +19,20 @@ export type ZoomControlsProps = {
   onZoomIn: () => void;
   onZoomOut: () => void;
   onFit: () => void;
+  /** Quando a área tem outros limites que os do `PanZoom`, ex.: um mínimo de 200%. Padrão: 25% a 400%. */
+  canZoomIn?: boolean;
+  canZoomOut?: boolean;
   className?: string;
 };
 
-export function ZoomControls({ label, zoom, isFitted, onZoomIn, onZoomOut, onFit, className }: ZoomControlsProps) {
+export function ZoomControls({ label, zoom, isFitted, onZoomIn, onZoomOut, onFit, canZoomIn = zoom < HIGHEST_ZOOM, canZoomOut = zoom > LOWEST_ZOOM, className }: ZoomControlsProps) {
   return (
     <div role="group" aria-label={label} className={cn("flex", className)}>
-      <Button aria-label="Afastar (Ctrl -)" title="Afastar (Ctrl -)" disabled={zoom <= LOWEST_ZOOM} onClick={onZoomOut}>−</Button>
+      <Button aria-label="Afastar (Ctrl -)" title="Afastar (Ctrl -)" disabled={!canZoomOut} onClick={onZoomOut}>−</Button>
       <Button aria-label="Ajustar à tela (Ctrl 0)" title="Ajustar à tela (Ctrl 0)" disabled={isFitted} onClick={onFit}>
         {Math.round(zoom * 100)}%
       </Button>
-      <Button aria-label="Aproximar (Ctrl +)" title="Aproximar (Ctrl +)" disabled={zoom >= HIGHEST_ZOOM} onClick={onZoomIn}>+</Button>
+      <Button aria-label="Aproximar (Ctrl +)" title="Aproximar (Ctrl +)" disabled={!canZoomIn} onClick={onZoomIn}>+</Button>
     </div>
   );
 }
