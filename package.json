@@ -8,12 +8,29 @@
     "./tokens.css": "./src/tokens.css",
     "./base.css": "./src/base.css",
     "./pixel-icon": "./src/pixel-icon.tsx",
-    "./theme": "./src/theme.ts"
+    "./theme": "./src/theme.ts",
+    "./button": "./src/components/button.tsx",
+    "./window": "./src/components/window.tsx",
+    "./form": "./src/components/form.tsx",
+    "./theme-provider": "./src/components/theme-provider.tsx",
+    "./cn": "./src/components/cn.ts"
   },
-  "files": ["src"],
-  "peerDependencies": { "react": ">=19" },
+  "files": [
+    "src"
+  ],
+  "peerDependencies": {
+    "react": ">=19"
+  },
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/pixelify-sans": "^5.3.1"
+  },
+  "scripts": {
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "typescript": "~6.0.3"
   }
 }
