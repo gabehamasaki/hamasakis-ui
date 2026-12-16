@@ -2,7 +2,13 @@ import { useState } from "react";
 
 export type Theme = "light" | "dark";
 
+/** Color set, independent of light/dark. "galaxy" is the default in tokens.css; the rest are in palettes.css. */
+export type Palette = "galaxy" | "office" | "gameboy" | "sakura" | "ember";
+
+export const PALETTES: readonly Palette[] = ["galaxy", "office", "gameboy", "sakura", "ember"];
+
 const STORAGE_KEY = "theme";
+const PALETTE_KEY = "palette";
 
 /** The user's choice or, until there is one, the system's. */
 function readTheme(): Theme {
@@ -11,13 +17,23 @@ function readTheme(): Theme {
   return matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
+function readPalette(): Palette {
+  const saved = localStorage.getItem(PALETTE_KEY);
+  return PALETTES.find((palette) => palette === saved) ?? "galaxy";
+}
+
 function showTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
 }
 
-/** Called before the first render, so that the app never flashes in the other theme. */
+function showPalette(palette: Palette) {
+  document.documentElement.dataset.palette = palette;
+}
+
+/** Called before the first render, so that the app never flashes in the other theme or palette. */
 export function startTheme() {
   showTheme(readTheme());
+  showPalette(readPalette());
 }
 
 export function useTheme() {
@@ -30,4 +46,16 @@ export function useTheme() {
   }
 
   return [theme, choose] as const;
+}
+
+export function usePalette() {
+  const [palette, setPalette] = useState(readPalette);
+
+  function choose(next: Palette) {
+    localStorage.setItem(PALETTE_KEY, next);
+    showPalette(next);
+    setPalette(next);
+  }
+
+  return [palette, choose] as const;
 }

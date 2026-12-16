@@ -39,11 +39,11 @@ Projetos antigos sem Tailwind (o AgentHub hoje) usam `hamasakis-ui/base.css` com
 
 ### `tokens.css`
 
-Variáveis CSS e as fontes. O tema vem de `data-theme="light|dark"` em `<html>`.
+Variáveis CSS e as fontes. O modo vem de `data-theme="light|dark"` e a paleta de `data-palette` em `<html>` (veja [Paletas](#paletas)).
 
 | Variável | Uso |
 | --- | --- |
-| `--lamp`, `--lamp-shade`, `--on-lamp` | Destaque amarelo e o texto sobre ele |
+| `--lamp`, `--lamp-shade`, `--on-lamp` | Cor de destaque da paleta e o texto sobre ela |
 | `--line` | Contorno de 3px das peças |
 | `--window`, `--bar`, `--well` | Fundo da janela, barra de título, campos |
 | `--key`, `--key-shade` | Face e sombra dos botões |
@@ -133,7 +133,7 @@ import { Composer } from "hamasakis-ui/chat/composer";
 
 `Select` usa o do Radix (lista no estilo pixel, não a do sistema); com `name` entra no `FormData`.
 
-`ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.
+`ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente; `usePaletteContext()` faz o mesmo com a paleta.
 
 ### `base.css` (compatibilidade, sem Tailwind)
 
@@ -196,6 +196,29 @@ const [theme, choose] = useTheme();
 ```
 
 Respeita a escolha salva (`localStorage.theme`) e, sem ela, o tema do sistema.
+
+### Paletas
+
+A paleta troca só as cores (contornos, relevos e fontes ficam iguais) e cada uma tem versão clara e escura.
+
+| Paleta | Visual |
+| --- | --- |
+| `galaxy` (padrão) | Roxo profundo com destaque lilás |
+| `office` | Azul-marinho com a lâmpada amarela (a paleta original até a v0.4) |
+| `gameboy` | Verdes do Game Boy clássico |
+| `sakura` | Rosa e ameixa |
+| `ember` | Laranja de forja e madeira |
+
+```tsx
+import { PALETTES, usePalette, type Palette } from "hamasakis-ui/theme";
+
+const [palette, choose] = usePalette();
+<select value={palette} onChange={(e) => choose(e.target.value as Palette)}>
+  {PALETTES.map((p) => <option key={p}>{p}</option>)}
+</select>
+```
+
+Salva em `localStorage.palette`; `startTheme()` aplica a paleta salva antes do primeiro render. Para criar uma paleta no app, copie um par de blocos de `src/palettes.css` com outro nome em `data-palette` e defina as mesmas variáveis. O alto contraste (`data-contrast="more"`) continua valendo por cima de qualquer paleta.
 
 ## Storybook
 

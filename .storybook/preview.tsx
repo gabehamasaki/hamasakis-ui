@@ -14,11 +14,26 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    palette: {
+      description: "Paleta",
+      toolbar: {
+        icon: "paintbrush",
+        items: [
+          { value: "galaxy", title: "Galaxy" },
+          { value: "office", title: "Office" },
+          { value: "gameboy", title: "Game Boy" },
+          { value: "sakura", title: "Sakura" },
+          { value: "ember", title: "Ember" },
+        ],
+        dynamicTitle: true,
+      },
+    },
   },
-  initialGlobals: { theme: "light" },
+  initialGlobals: { theme: "light", palette: "galaxy" },
   decorators: [
     (Story, context) => {
       document.documentElement.dataset.theme = context.globals.theme;
+      document.documentElement.dataset.palette = context.globals.palette;
       return (
         <div className="min-h-screen bg-window p-6 text-text">
           <Story />

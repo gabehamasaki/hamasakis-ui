@@ -1,0 +1,161 @@
+/* Paletas: trocam só as cores; contornos, relevos e fontes continuam os mesmos.
+   Escolhidas por data-palette no <html>, independentes do modo (data-theme).
+   Sem data-palette (ou com "galaxy") vale a paleta padrão de tokens.css.
+   Para criar uma paleta no app, copie um par de blocos e troque o nome. */
+
+/* Office: a paleta original, azul-marinho com a lâmpada amarela. */
+:root[data-palette="office"][data-theme="light"] {
+  --line: #1b2136;
+  --text: #1b2136;
+  --soft: #455070;
+  --window: #e6ebf2;
+  --bar: #c3cddd;
+  --well: #f9fafc;
+  --key: #ffffff;
+  --key-shade: #b4bfd0;
+  --sky: #a5c3de;
+  --sky-tile: #97b7d5;
+  --lamp: #ffc94a;
+  --lamp-shade: #d99a1f;
+  --on-lamp: #1b2136;
+  --focus: #2f6fd0;
+  --danger: #a3202c;
+  --danger-text: #a3202c;
+}
+
+:root[data-palette="office"][data-theme="dark"] {
+  --line: #0c101e;
+  --text: #e8ecf5;
+  --soft: #c8d1e6;
+  --window: #27314d;
+  --bar: #344061;
+  --well: #1a2138;
+  --key: #43517a;
+  --key-shade: #2b3657;
+  --sky: #1f2947;
+  --sky-tile: #19223d;
+  --lamp: #ffc94a;
+  --lamp-shade: #d99a1f;
+  --on-lamp: #1b2136;
+  --focus: #ffc94a;
+  --danger: #c63b45;
+  --danger-text: #ffbdbd;
+}
+
+/* Verdes do Game Boy clássico. */
+:root[data-palette="gameboy"][data-theme="light"] {
+  --line: #0f380f;
+  --text: #0f380f;
+  --soft: #234a23;
+  --window: #cdd6a8;
+  --bar: #aebd7c;
+  --well: #e8eed2;
+  --key: #f1f5df;
+  --key-shade: #8b9a5b;
+  --sky: #9bbc0f;
+  --sky-tile: #8bac0f;
+  --lamp: #8bac0f;
+  --lamp-shade: #5a7a0a;
+  --on-lamp: #071a07;
+  --focus: #306230;
+  --danger: #8b1e1e;
+  --danger-text: #8b1e1e;
+  --code-value: #124a22;
+}
+
+:root[data-palette="gameboy"][data-theme="dark"] {
+  --line: #071a07;
+  --text: #e3f0b8;
+  --soft: #c8daa0;
+  --window: #1f3a1f;
+  --bar: #2c4c27;
+  --well: #132613;
+  --key: #3d6131;
+  --key-shade: #244020;
+  --sky: #0f2a0f;
+  --sky-tile: #0c230c;
+  --lamp: #9bbc0f;
+  --lamp-shade: #6c8a0a;
+  --on-lamp: #071a07;
+  --focus: #9bbc0f;
+  --danger: #c63b45;
+  --danger-text: #ffbdbd;
+}
+
+/* Cerejeira: rosa e ameixa. */
+:root[data-palette="sakura"][data-theme="light"] {
+  --line: #3a1d33;
+  --text: #3a1d33;
+  --soft: #6b4360;
+  --window: #f6e4ec;
+  --bar: #ebc6d6;
+  --well: #fff7fa;
+  --key: #ffffff;
+  --key-shade: #d6a6bc;
+  --sky: #f2c4d6;
+  --sky-tile: #ebb5ca;
+  --lamp: #ff8fb8;
+  --lamp-shade: #d9638f;
+  --on-lamp: #3a1d33;
+  --focus: #a8366f;
+  --danger: #a3202c;
+  --danger-text: #a3202c;
+}
+
+:root[data-palette="sakura"][data-theme="dark"] {
+  --line: #140812;
+  --text: #f7e8f0;
+  --soft: #e0c4d4;
+  --window: #3a2340;
+  --bar: #4a2d50;
+  --well: #24152a;
+  --key: #5c3a63;
+  --key-shade: #402646;
+  --sky: #2a1830;
+  --sky-tile: #23132a;
+  --lamp: #ff9cc2;
+  --lamp-shade: #d16a95;
+  --on-lamp: #2a1023;
+  --focus: #ff9cc2;
+  --danger: #c63b45;
+  --danger-text: #ffbdbd;
+}
+
+/* Brasa: laranja de forja e madeira. */
+:root[data-palette="ember"][data-theme="light"] {
+  --line: #2b1a10;
+  --text: #2b1a10;
+  --soft: #5e4030;
+  --window: #f2e3d2;
+  --bar: #e2c7a8;
+  --well: #fffaf3;
+  --key: #fffdf8;
+  --key-shade: #c9a988;
+  --sky: #f0c9a0;
+  --sky-tile: #e8bb8e;
+  --lamp: #ff7a3d;
+  --lamp-shade: #c9531d;
+  --on-lamp: #2b1a10;
+  --focus: #b0421a;
+  --danger: #9e1c1c;
+  --danger-text: #9e1c1c;
+}
+
+:root[data-palette="ember"][data-theme="dark"] {
+  --line: #0e0805;
+  --text: #f5e8dc;
+  --soft: #dcc5b0;
+  --window: #3a2a22;
+  --bar: #4a362b;
+  --well: #231912;
+  --key: #5c4436;
+  --key-shade: #3f2e24;
+  --sky: #2a1d16;
+  --sky-tile: #231811;
+  --lamp: #ff8a4c;
+  --lamp-shade: #c95f25;
+  --on-lamp: #2b1a10;
+  --focus: #ff8a4c;
+  --danger: #c63b45;
+  --danger-text: #ffbdbd;
+}
