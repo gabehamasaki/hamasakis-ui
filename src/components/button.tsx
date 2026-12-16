@@ -1,3 +1,4 @@
+import { Slot } from "radix-ui";
 import type { ComponentProps } from "react";
 import { cn } from "./cn";
 
@@ -24,16 +25,21 @@ export type ButtonProps = ComponentProps<"button"> & {
   size?: keyof typeof sizes;
   /** Botão quadrado, só com um PixelIcon; exige aria-label. */
   icon?: boolean;
+  /** Aplica o estilo ao filho (ex.: um <a>) em vez de renderizar um <button>. */
+  asChild?: boolean;
 };
 
 export function Button({
   variant = "default",
   size = "md",
   icon,
+  asChild,
   className,
   type = "button",
   ...props
 }: ButtonProps) {
   const shape = icon ? "grid place-items-center p-1.5" : sizes[size];
-  return <button type={type} className={cn(base, variants[variant], shape, className)} {...props} />;
+  const classes = cn(base, variants[variant], shape, className);
+  if (asChild) return <Slot.Root className={classes} {...props} />;
+  return <button type={type} className={classes} {...props} />;
 }

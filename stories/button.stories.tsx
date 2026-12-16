@@ -49,3 +49,11 @@ export const IconOnly: Story = {
     </div>
   ),
 };
+export const AsLink: Story = {
+  render: () => (
+    <div className="flex items-center">
+      <Button asChild variant="primary"><a href="https://github.com/gabehamasaki">GitHub</a></Button>
+      <Button asChild><a href="mailto:contato@hamasakis.dev">E-mail</a></Button>
+    </div>
+  ),
+};
