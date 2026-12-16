@@ -60,7 +60,8 @@
     "./menubar": "./src/components/menubar.tsx",
     "./navigation-menu": "./src/components/navigation-menu.tsx",
     "./resizable": "./src/components/resizable.tsx",
-    "./sidebar": "./src/components/sidebar.tsx"
+    "./sidebar": "./src/components/sidebar.tsx",
+    "./timeline": "./src/components/timeline.tsx"
   },
   "files": [
     "src"

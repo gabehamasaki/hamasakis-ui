@@ -105,6 +105,18 @@ export const CarouselStory: Story = {
   ),
 };
 
+export const CarouselMultiple: Story = {
+  name: "Carousel (vários, autoplay e bolinhas)",
+  decorators: [(Story) => <div className="max-w-3xl"><Story /></div>],
+  render: () => (
+    <Carousel slidesPerView={2} autoplay={3000} dots framed={false}>
+      {["Um", "Dois", "Três", "Quatro"].map((text) => (
+        <div key={text} className="pixel-box m-[3px] grid h-32 place-items-center bg-window font-display text-2xl">{text}</div>
+      ))}
+    </Carousel>
+  ),
+};
+
 const usage = [
   { day: "Seg", claude: 12, antigravity: 8 },
   { day: "Ter", claude: 18, antigravity: 5 },

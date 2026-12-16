@@ -89,7 +89,7 @@ Sobre Radix: `Select`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`T
 
 Overlays sobre [Radix UI](https://www.radix-ui.com) (foco, teclado e posicionamento prontos): `Tooltip` (envolva o app em `TooltipProvider`), `Popover`, `HoverCard`, `DropdownMenu`, `ContextMenu`, `Sheet`, `AlertDialog` e `Toast` (monte `<Toaster />` uma vez e chame `toast("Salvo")` de qualquer lugar).
 
-Avançados (com as mesmas bibliotecas do shadcn): `Menubar`, `NavigationMenu` (Radix); `Command` e `Combobox` (cmdk); `Calendar` e `DatePicker` (react-day-picker); `Carousel` (embla); `Chart` (recharts, com as cores do tema); `DataTable` (TanStack Table v8, ordenação no cabeçalho); `Resizable` (react-resizable-panels; o grupo precisa de um pai com altura); `InputOTP`; `Drawer` (vaul); `Sidebar` (próprio).
+Avançados (com as mesmas bibliotecas do shadcn): `Menubar`, `NavigationMenu` (Radix); `Command` e `Combobox` (cmdk); `Calendar` e `DatePicker` (react-day-picker); `Carousel` (embla; `slidesPerView` 1–3, `autoplay` em ms, `dots`, `framed`); `Chart` (recharts, com as cores do tema); `DataTable` (TanStack Table v8, ordenação no cabeçalho); `Resizable` (react-resizable-panels; o grupo precisa de um pai com altura); `InputOTP`; `Drawer` (vaul); `Sidebar` (próprio); `Timeline` + `TimelineItem` (`title`, `subtitle`, `period`).
 
 `Select` usa o do Radix (lista no estilo pixel, não a do sistema); com `name` entra no `FormData`.
 
