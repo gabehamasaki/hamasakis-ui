@@ -16,3 +16,13 @@ export const WithTitle: Story = {
 export const WithoutTitle: Story = {
   args: { children: <p>Janela sem barra de título.</p> },
 };
+export const TitleWithAction: Story = {
+  args: {
+    title: (
+      <span className="flex items-center justify-between gap-2">
+        Arquivo.tsx <button type="button" className="text-sm underline">Prévia</button>
+      </span>
+    ),
+    children: <p>O título aceita qualquer nó, como um botão ou um contador.</p>,
+  },
+};
