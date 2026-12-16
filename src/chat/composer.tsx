@@ -17,6 +17,8 @@ export type ComposerProps = {
   attachments?: ReactNode;
   /** Linha de baixo, à esquerda dos botões: modelo, <ContextMeter />... */
   footer?: ReactNode;
+  /** Permite enviar com o campo vazio (ex.: só anexos). */
+  allowEmpty?: boolean;
   /** Desativa só o envio (ex.: enquanto uma resposta é enviada), sem bloquear o campo. */
   submitDisabled?: boolean;
   /** Acima do campo, dentro do formulário (ex.: menu de menções @ e /). */
@@ -41,6 +43,7 @@ export function Composer({
   disabled = false,
   attachments,
   footer,
+  allowEmpty = false,
   submitDisabled = false,
   menu,
   actions,
@@ -49,7 +52,7 @@ export function Composer({
   className,
 }: ComposerProps) {
   const ref = useRef<HTMLTextAreaElement>(null);
-  const canSend = value.trim().length > 0 && !busy && !disabled && !submitDisabled;
+  const canSend = (allowEmpty || value.trim().length > 0) && !busy && !disabled && !submitDisabled;
 
   useLayoutEffect(() => {
     const el = ref.current;
