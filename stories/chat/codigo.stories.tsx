@@ -61,6 +61,32 @@ export const Diff: Story = {
   ),
 };
 
+const OLD_FILE = Array.from({ length: 20 }, (_, i) => `const line${i + 1} = ${i + 1};`);
+const NEW_FILE = OLD_FILE.map((line, i) => (i === 9 ? "const line10 = 100; // mudou" : line));
+
+export const DiffTextoAntigoENovo: Story = {
+  name: "Diff com texto antigo e novo",
+  render: () => (
+    <>
+      <DiffView file="src/numbers.ts" oldText={OLD_FILE.join("\n")} newText={NEW_FILE.join("\n")} />
+      <DiffView file="src/novo.ts" oldText={null} newText={"export const answer = 42;\n"} />
+    </>
+  ),
+};
+
+export const DiffComentarios: Story = {
+  name: "Diff com comentário por linha",
+  render: () => (
+    <DiffView
+      file="src/numbers.ts"
+      oldText={OLD_FILE.join("\n")}
+      newText={NEW_FILE.join("\n")}
+      onSelectLine={() => {}}
+      annotations={[{ side: "new", number: 10, content: "Por que 100? Vale um comentário explicando." }]}
+    />
+  ),
+};
+
 export const Testes: Story = {
   render: () => (
     <TestResults

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { CodeBlock } from "../../src/chat/code-block";
 import { Reasoning } from "../../src/chat/reasoning";
 import { TaskList } from "../../src/chat/task-list";
+import { DiffView } from "../../src/chat/diff-view";
 import { ToolApproval } from "../../src/chat/tool-approval";
 import { ToolCall } from "../../src/chat/tool-call";
 import { ChainOfThought } from "../../src/chat/chain-of-thought";
@@ -44,6 +45,30 @@ export const Aprovacao: Story = {
   render: () => (
     <ToolApproval name="bash" description="O agente quer rodar um comando no seu terminal." onApprove={() => {}} onDeny={() => {}}>
       <CodeBlock language="sh" code="pnpm install && pnpm build" />
+    </ToolApproval>
+  ),
+};
+
+export const AprovacaoComOpcoes: Story = {
+  name: "ToolApproval com opções",
+  render: () => (
+    <ToolApproval
+      name="Edit src/cart/total.ts"
+      description="Rosa quer mudar um arquivo."
+      waiting={2}
+      options={[
+        { id: "allow-once", label: "Permitir uma vez", variant: "primary" },
+        { id: "allow-always", label: "Permitir sempre" },
+        { id: "reject-once", label: "Negar" },
+        { id: "reject-always", label: "Negar sempre" },
+      ]}
+      onChoose={() => {}}
+    >
+      <DiffView
+        file="src/cart/total.ts"
+        oldText={"function total(items) {\n  return items.reduce((a, b) => a + b.price, 0);\n}"}
+        newText={"function total(items) {\n  return items.reduce((sum, { price, qty }) => sum + price * qty, 0);\n}"}
+      />
     </ToolApproval>
   ),
 };

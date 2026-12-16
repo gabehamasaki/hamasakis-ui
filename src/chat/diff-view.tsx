@@ -73,12 +73,12 @@ function fromTexts(oldText: string | null, newText: string): Line[] {
       lines.push({ kind: "context", text: before[i], oldNo: i + 1, newNo: j + 1 });
       i++;
       j++;
-    } else if (j < after.length && (i === before.length || lcs[i][j + 1] >= lcs[i + 1][j])) {
-      lines.push({ kind: "add", text: after[j], newNo: j + 1 });
-      j++;
-    } else {
+    } else if (i < before.length && (j === after.length || lcs[i + 1][j] >= lcs[i][j + 1])) {
       lines.push({ kind: "remove", text: before[i], oldNo: i + 1 });
       i++;
+    } else {
+      lines.push({ kind: "add", text: after[j], newNo: j + 1 });
+      j++;
     }
   }
   return lines;
