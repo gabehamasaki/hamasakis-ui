@@ -7,7 +7,7 @@ Sem build: o pacote entrega CSS e TypeScript/TSX direto, e o bundler do projeto 
 ## Instalação
 
 ```bash
-pnpm add github:gabehamasaki/hamasakis-ui#v0.1.0
+pnpm add github:gabehamasaki/hamasakis-ui#v0.4.2
 ```
 
 Requisitos: React 19+ e Tailwind CSS v4 (`pnpm add -D tailwindcss @tailwindcss/vite`). As fontes (Pixelify Sans e Atkinson Hyperlegible Next) vêm como dependência do pacote.

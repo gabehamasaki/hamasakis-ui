@@ -1,6 +1,6 @@
 {
   "name": "hamasakis-ui",
-  "version": "0.1.0",
+  "version": "0.4.2",
   "description": "Kit de UI pixel-art do Hamasakis: tokens, primitivos CSS, ícones e tema.",
   "type": "module",
   "license": "UNLICENSED",
