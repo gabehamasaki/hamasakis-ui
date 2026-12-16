@@ -1,8 +1,8 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { cn } from "./cn";
 
 export type WindowProps = ComponentProps<"section"> & {
-  title?: string;
+  title?: ReactNode;
 };
 
 export function Window({ title, className, children, ...props }: WindowProps) {
