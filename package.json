@@ -20,7 +20,25 @@
     "./notice": "./src/components/notice.tsx",
     "./bubble": "./src/components/bubble.tsx",
     "./badge": "./src/components/badge.tsx",
-    "./dialog": "./src/components/dialog.tsx"
+    "./dialog": "./src/components/dialog.tsx",
+    "./accordion": "./src/components/accordion.tsx",
+    "./alert": "./src/components/alert.tsx",
+    "./aspect-ratio": "./src/components/aspect-ratio.tsx",
+    "./avatar": "./src/components/avatar.tsx",
+    "./breadcrumb": "./src/components/breadcrumb.tsx",
+    "./card": "./src/components/card.tsx",
+    "./checkbox": "./src/components/checkbox.tsx",
+    "./kbd": "./src/components/kbd.tsx",
+    "./label": "./src/components/label.tsx",
+    "./pagination": "./src/components/pagination.tsx",
+    "./progress": "./src/components/progress.tsx",
+    "./radio-group": "./src/components/radio-group.tsx",
+    "./separator": "./src/components/separator.tsx",
+    "./skeleton": "./src/components/skeleton.tsx",
+    "./slider": "./src/components/slider.tsx",
+    "./switch": "./src/components/switch.tsx",
+    "./table": "./src/components/table.tsx",
+    "./toggle": "./src/components/toggle.tsx"
   },
   "files": [
     "src"

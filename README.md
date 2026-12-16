@@ -83,6 +83,8 @@ Demais componentes (veja as variantes no Storybook):
 | `hamasakis-ui/badge` | `Badge` | `variant`: default, lamp, danger |
 | `hamasakis-ui/dialog` | `Dialog` (`<dialog>` nativo) | |
 
+Sem dependências (HTML nativo): `Card`, `Alert`, `Avatar`, `Skeleton`, `Separator`, `Label`, `Progress`, `Table`, `Breadcrumb`, `Pagination`, `Checkbox`, `Switch`, `RadioGroup`, `Slider`, `Toggle`/`ToggleGroup`, `Kbd`, `Accordion`/`Collapsible` (sobre `<details>`), `AspectRatio`. Cada um em `hamasakis-ui/<nome-em-kebab>`.
+
 `Select` é próprio (lista no estilo pixel, teclado: setas, Enter, Esc, Home/End), não o do sistema; com `name` entra no `FormData`.
 
 `ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.
