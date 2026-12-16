@@ -63,6 +63,8 @@
     "./resizable": "./src/components/resizable.tsx",
     "./sidebar": "./src/components/sidebar.tsx",
     "./timeline": "./src/components/timeline.tsx",
+    "./meter": "./src/components/meter.tsx",
+    "./pan-zoom": "./src/components/pan-zoom.tsx",
     "./chat/chat-layout": "./src/chat/chat-layout.tsx",
     "./chat/message-list": "./src/chat/message-list.tsx",
     "./chat/chat-welcome": "./src/chat/chat-welcome.tsx",
