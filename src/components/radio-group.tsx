@@ -17,7 +17,7 @@ export function RadioGroup({ options, className, ...props }: RadioGroupProps) {
   return (
     <Radix.Root className={cn("flex flex-col gap-2", className)} {...props}>
       {options.map((option) => (
-        <label key={option.value} className="flex cursor-pointer items-center gap-2 has-[:disabled]:opacity-60">
+        <label key={option.value} className="flex cursor-pointer items-center gap-2 has-[:disabled]:text-soft">
           <Radix.Item
             value={option.value}
             disabled={option.disabled}

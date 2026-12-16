@@ -65,7 +65,7 @@
 /* O sistema desenha a lista do select em cinza, fora das duas paletas. */
 @layer base {
   :focus-visible {
-    outline: 3px solid var(--lamp);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
   }
 }
@@ -120,4 +120,25 @@
   background: linear-gradient(90deg, var(--soft) 0 40%, var(--text) 40% 48%, var(--lamp) 48% 52%, var(--text) 52% 60%, var(--soft) 60% 100%) 0 0 / 300% 100%;
   background-clip: text;
   animation: pixel-shimmer 1.6s steps(16) infinite;
+}
+
+/* Movimento reduzido: pelo sistema ou por data-motion="reduce" no <html>. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-motion="reduce"] *,
+:root[data-motion="reduce"] *::before,
+:root[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

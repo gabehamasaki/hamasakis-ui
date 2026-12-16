@@ -23,7 +23,8 @@ export function ModelSelector({ models, value, onValueChange, className }: Model
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger asChild>
-        <Button variant="ghost" size="sm" className={cn("flex items-center gap-1 self-start", className)} aria-label="Escolher modelo">
+        <Button variant="ghost" size="sm" className={cn("flex items-center gap-1 self-start", className)} title="Escolher modelo">
+          <span className="sr-only">Modelo: </span>
           {current?.name ?? "Modelo"}
           <PixelIcon name="chevron-down" />
         </Button>

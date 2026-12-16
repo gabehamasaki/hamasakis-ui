@@ -87,7 +87,7 @@ function Demo() {
             footer={
               <>
                 <div className="w-32 flex-none">
-                  <Select name="model" defaultValue="rapido" options={[{ value: "rapido", label: "Rápido" }, { value: "pensador", label: "Pensador" }]} />
+                  <Select aria-label="Modelo" name="model" defaultValue="rapido" options={[{ value: "rapido", label: "Rápido" }, { value: "pensador", label: "Pensador" }]} />
                 </div>
                 <ContextMeter used={24_000 + turns.length * 8_000} limit={200_000} className="hidden flex-1 sm:flex" />
               </>

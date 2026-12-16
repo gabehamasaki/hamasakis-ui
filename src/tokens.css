@@ -7,10 +7,11 @@
   /* Text over the lamp color, and over the selected name in the room. */
   --on-lamp: #1b2136;
   --display: "Pixelify Sans Variable", sans-serif;
+  --focus: var(--lamp);
 
   font-family: "Atkinson Hyperlegible Next Variable", sans-serif;
   /* Escala fluida: 15px até ~1024px de largura, 19px a partir de 1920px. Tudo em rem acompanha. */
-  font-size: clamp(15px, 10.4px + 0.45vw, 19px);
+  font-size: calc(clamp(15px, 10.4px + 0.45vw, 19px) * var(--font-scale, 1));
   line-height: 1.45;
   color: var(--text);
 }
@@ -19,7 +20,7 @@
 :root[data-theme="light"] {
   --line: #1b2136;
   --text: #1b2136;
-  --soft: #4c5878;
+  --soft: #455070;
   --window: #e6ebf2;
   --bar: #c3cddd;
   --well: #f9fafc;
@@ -33,7 +34,9 @@
   --danger-text: #a3202c;
   --code-key: #8a3ea0;
   --code-name: #1f62b5;
-  --code-value: #1d6532;
+  --code-value: #1a5c2e;
+  /* O amarelo some no fundo claro; o anel de foco usa o azul. */
+  --focus: #2f6fd0;
   color-scheme: light;
 }
 
@@ -41,7 +44,7 @@
 :root[data-theme="dark"] {
   --line: #0c101e;
   --text: #e8ecf5;
-  --soft: #a5b1cd;
+  --soft: #c8d1e6;
   --window: #27314d;
   --bar: #344061;
   --well: #1a2138;
@@ -52,9 +55,47 @@
   --claude: #ec8a58;
   --antigravity: #6ea3f2;
   --danger: #c63b45;
-  --danger-text: #ffabab;
+  --danger-text: #ffbdbd;
   --code-key: #d6a3ea;
   --code-name: #8fbfff;
   --code-value: #8fe0a8;
   color-scheme: dark;
+}
+
+/* Preferências de acessibilidade. Cada uma segue o sistema e também pode ser ligada
+   pelo app com um atributo no <html>: data-contrast="more", data-font="readable",
+   data-links="underline", data-motion="reduce" e --font-scale (ex.: 1.15). */
+:root[data-contrast="more"] {
+  --soft: var(--text);
+  --key-shade: var(--line);
+}
+
+:root[data-theme="light"][data-contrast="more"] {
+  --window: #ffffff;
+  --well: #ffffff;
+  --bar: #dfe5ee;
+}
+
+:root[data-theme="dark"][data-contrast="more"] {
+  --text: #ffffff;
+  --line: #000000;
+  --window: #141a2c;
+  --well: #0b0f1c;
+  --bar: #26304d;
+}
+
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="normal"]) {
+    --soft: var(--text);
+    --key-shade: var(--line);
+  }
+}
+
+:root[data-font="readable"] {
+  --display: "Atkinson Hyperlegible Next Variable", sans-serif;
+}
+
+:root[data-links="underline"] a:not([class*="pixel-"]) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }

@@ -56,7 +56,7 @@ export function Composer({
         event.preventDefault();
         if (canSend) onSubmit();
       }}
-      className={cn("pixel-well m-[3px] flex flex-col gap-2 bg-well p-2", className)}
+      className={cn("pixel-well m-[3px] flex flex-col gap-2 bg-well p-2 has-[textarea:focus-visible]:outline-3 has-[textarea:focus-visible]:outline-offset-2 has-[textarea:focus-visible]:outline-(--focus)", className)}
     >
       {attachments && <div className="flex flex-wrap gap-1">{attachments}</div>}
       <textarea

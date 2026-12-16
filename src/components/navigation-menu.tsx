@@ -17,7 +17,7 @@ export function NavigationMenuList({ className, ...props }: ComponentProps<typeo
 
 export const NavigationMenuItem = Radix.Item;
 
-const trigger = "cursor-pointer px-3 py-1 font-semibold outline-none hover:bg-bar data-[state=open]:bg-bar";
+const trigger = "cursor-pointer px-3 py-1 font-semibold hover:bg-bar data-[state=open]:bg-bar";
 
 export function NavigationMenuTrigger({ className, ...props }: ComponentProps<typeof Radix.Trigger>) {
   return <Radix.Trigger className={cn(trigger, className)} {...props} />;

@@ -20,7 +20,7 @@ export function TerminalOutput({ command, output, running = false, exitCode, cla
           <span className={cn("ml-auto text-xs", failed ? "text-danger-text" : "text-soft")}>saiu com {exitCode}</span>
         )}
       </figcaption>
-      <pre className="max-h-80 overflow-auto p-3 font-mono text-sm/relaxed whitespace-pre-wrap">
+      <pre tabIndex={0} className="max-h-80 overflow-auto p-3 font-mono text-sm/relaxed whitespace-pre-wrap">
         {command && <span className="text-[#ffd25e]">$ {command}{"\n"}</span>}
         {output}
         {running && <span aria-hidden="true" className="animate-pixel-blink motion-reduce:animate-none">▌</span>}

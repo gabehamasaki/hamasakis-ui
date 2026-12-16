@@ -26,7 +26,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid var(--lamp);
+  outline: 3px solid var(--focus, var(--lamp));
   outline-offset: 2px;
 }
 

@@ -76,7 +76,7 @@ export const ComboboxStory: Story = {
   name: "Combobox",
   render: () => {
     const [value, setValue] = useState<string>();
-    return <Combobox options={agents} value={value} onValueChange={setValue} />;
+    return <Combobox aria-label="Agente" options={agents} value={value} onValueChange={setValue} />;
   },
 };
 

@@ -42,7 +42,7 @@ export function TestResults({ tests, className }: TestResultsProps) {
 
 function TestRow({ test }: { test: TestResult }) {
   return (
-    <li className="flex flex-col gap-1">
+    <li className="relative flex flex-col gap-1">
       <div className="flex items-center gap-2">
         <span className={cn("m-[3px] size-2.5 flex-none", statusMark[test.status].box)} />
         <span className={cn("min-w-0 flex-1 truncate font-mono", test.status === "skipped" && "text-soft")}>
