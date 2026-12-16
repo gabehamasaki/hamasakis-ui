@@ -10,19 +10,28 @@ Sem build: o pacote entrega CSS e TypeScript/TSX direto, e o bundler do projeto 
 pnpm add github:gabehamasaki/hamasakis-ui#v0.1.0
 ```
 
-Requisitos: React 19+. As fontes (Pixelify Sans e Atkinson Hyperlegible Next) vêm como dependência do pacote.
+Requisitos: React 19+ e Tailwind CSS v4 (`pnpm add -D tailwindcss @tailwindcss/vite`). As fontes (Pixelify Sans e Atkinson Hyperlegible Next) vêm como dependência do pacote.
 
 ## Configuração
 
 No ponto de entrada do app:
 
-```ts
-import "hamasakis-ui/tokens.css";
-import "hamasakis-ui/base.css";
+```css
+/* index.css */
+@import "tailwindcss";
+@import "hamasakis-ui/tokens.css";
+@import "hamasakis-ui/theme.css";
+@source "../node_modules/hamasakis-ui/src"; /* para o Tailwind ver as classes dos componentes */
+```
+
+```tsx
 import { startTheme } from "hamasakis-ui/theme";
+import { ThemeProvider } from "hamasakis-ui/theme-provider";
 
 startTheme(); // antes do primeiro render, evita flash de tema
 ```
+
+Projetos antigos sem Tailwind (o AgentHub hoje) usam `hamasakis-ui/base.css` com as classes `.window`, `.button`, `.form` no lugar do `theme.css`.
 
 ## O que tem
 
@@ -40,7 +49,28 @@ Variáveis CSS e as fontes. O tema vem de `data-theme="light|dark"` em `<html>`.
 | `--danger`, `--danger-text` | Erros |
 | `--display` | Fonte pixel dos títulos |
 
-### `base.css`
+### Componentes (Tailwind)
+
+Estilo shadcn/MUI: props tipadas, `className` para estender, tokens como utilitários (`bg-window`, `text-soft`, `border-line`, `font-display`, `pixel-box`).
+
+```tsx
+import { Window } from "hamasakis-ui/window";
+import { Button } from "hamasakis-ui/button";
+import { Form, Field, Input, Select, Textarea } from "hamasakis-ui/form";
+
+<Window title="Nova sala">
+  <Form onSubmit={save}>
+    <Field label="Nome" hint="Aparece na porta"><Input name="name" /></Field>
+    <Field label="Tipo"><Select name="kind">…</Select></Field>
+    <Button variant="primary" type="submit">Salvar</Button>
+    <Button onClick={close}>Cancelar</Button>
+  </Form>
+</Window>
+```
+
+`ThemeProvider` + `useThemeContext()` dão o tema atual e `choose(...)` a qualquer componente.
+
+### `base.css` (compatibilidade, sem Tailwind)
 
 Reset mínimo, foco visível (`:focus-visible` em `--lamp`) e os primitivos:
 

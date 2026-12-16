@@ -1,0 +1,47 @@
+/* Tailwind v4: mapeia as variáveis de tokens.css para utilitários (bg-window, text-soft, ...). */
+@theme inline {
+  --color-lamp: var(--lamp);
+  --color-lamp-shade: var(--lamp-shade);
+  --color-on-lamp: var(--on-lamp);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-soft: var(--soft);
+  --color-window: var(--window);
+  --color-bar: var(--bar);
+  --color-well: var(--well);
+  --color-key: var(--key);
+  --color-key-shade: var(--key-shade);
+  --color-danger: var(--danger);
+  --color-danger-text: var(--danger-text);
+  --font-display: var(--display);
+}
+
+/* Contorno de 3px com os cantos abertos, desenhado por quatro sombras. */
+@utility pixel-box {
+  box-shadow:
+    0 -3px var(--line),
+    0 3px var(--line),
+    -3px 0 var(--line),
+    3px 0 var(--line);
+}
+
+/* O sistema desenha a lista do select em cinza, fora das duas paletas. */
+@utility pixel-select {
+  appearance: none;
+  padding-right: 34px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(-45deg, transparent 50%, currentColor 50%);
+  background-position:
+    right 18px center,
+    right 12px center;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--lamp);
+    outline-offset: 2px;
+  }
+}
